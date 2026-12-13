@@ -6,6 +6,7 @@ export default defineConfig({
 		compatibilityDate: "2026-12-13",
 		entrypoint: "src/index.js",
 		workersDev: true,
+		domains: ["sflife.com.tr", "www.sflife.com.tr"],
 		observability: {
 			enabled: true,
 			traces: {
