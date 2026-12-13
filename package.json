@@ -1,11 +1,14 @@
 {
   "name": "sflife",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy"
   },
   "private": true,
   "devDependencies": {
+    "cf": "^1.1.0",
     "wrangler": "^4.173.1"
-  }
+  },
+  "type": "module"
 }
