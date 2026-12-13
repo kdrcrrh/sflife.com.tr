@@ -7,3 +7,5 @@ SFLife Okul Dünyası ana sayfası. Cloudflare Workers üzerinde yayınlanır.
 - `cloudflare.config.ts`: Cloudflare ayarları, `wrangler.config.ts`: yayınlanan klasör
 
 Yerelde denemek: `npm install`, sonra `npm run dev`
+
+Yayın: `main` dalına her push, Cloudflare Workers Builds ile otomatik yayınlanır.
