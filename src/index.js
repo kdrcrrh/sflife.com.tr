@@ -47,6 +47,8 @@ export default {
       const yeni = new URL(hedef, KAYNAK + adres.pathname);
       if (yeni.host === new URL(KAYNAK).host) sonuc.headers.set('location', yeni.pathname + yeni.search);
     }
+    // CHT arama sonuçlarına girmez.
+    sonuc.headers.set('x-robots-tag', 'noindex, nofollow');
     return sonuc;
   },
 };
@@ -59,6 +61,6 @@ function ulasilamadi() {
 <h1 style="font-size:1.6rem;margin:0 0 8px">CHT şu an açılamadı</h1>
 <p style="margin:0 0 20px">Birkaç saniye sonra yeniden dene.</p>
 <p><a href="" style="color:#C6F432">Yeniden dene</a></p>`,
-    { status: 503, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'retry-after': '30' } },
+    { status: 503, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'retry-after': '30', 'x-robots-tag': 'noindex, nofollow' } },
   );
 }

@@ -1,4 +1,8 @@
+# CHT girişli bir uygulama: aramaya kapalı.
+# Yalnız giriş sayfası okunabilir; arama motoru oradaki noindex'i görüp sayfayı listelemez.
 User-agent: *
 Allow: /
+Allow: /cht/$
+Disallow: /cht/
 
 Sitemap: https://sflife.com.tr/sitemap.xml
