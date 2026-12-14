@@ -142,12 +142,34 @@ h1 {
 .cht:hover .marka, .cht:focus-visible .marka { scale: 1.1; }
 .cht:active .marka { scale: 1.04; }
 .cht:hover { box-shadow: 0 2px 3px rgb(4 12 9 / 0.5), 0 36px 60px -12px rgb(4 12 9 / 0.9), 0 0 0 1.5px var(--altin); }
+
+/* Alt sıra: MEBİ ve EBA. Resmî logolar krem tabelada durur, renkleri değiştirilmez. */
+.platform { display: block; color: inherit; text-decoration: none; }
+.platform .zemin { scale: 1.01; transition: scale 0.7s var(--egri); }
+.platform .tabela {
+  right: auto;
+  padding: 0.7cqw;
+  background: var(--altin);
+  rotate: 0deg;
+  transition: rotate 0.6s var(--egri);
+}
+.platform .tabela > span { padding: 2.4cqw 1.5cqw 2cqw; font: 500 max(0.72rem, 2.7cqw)/1.25 "Figtree", system-ui, sans-serif; }
+.platform .tabela img { margin: 0 auto 1.5cqw; }
+.mebi .tabela { left: 7%; width: 36%; }
+.mebi .tabela img { width: 62%; }
+.eba .tabela { left: 8%; width: 40%; }
+.eba .tabela img { width: 84%; }
+.platform:hover .zemin, .platform:focus-visible .zemin { scale: 1.06; }
+.platform:hover .tabela, .platform:focus-visible .tabela { rotate: -2deg; }
+.platform:hover { box-shadow: 0 2px 3px rgb(4 12 9 / 0.5), 0 36px 60px -12px rgb(4 12 9 / 0.9), 0 0 0 1.5px var(--altin); }
 a:focus-visible { outline: 3px solid var(--lime); outline-offset: 5px; }
 
 /* ---------- Açılış: kutular masaya bırakılan kâğıt gibi yerine oturur ---------- */
 h1 { animation: belir 0.9s var(--egri) both; }
 .insaat { animation: birak-sol 1s 0.15s var(--egri) backwards; }
 .cht { animation: birak-sag 1s 0.3s var(--egri) backwards; }
+.mebi { animation: birak-sol 1s 0.45s var(--egri) backwards; }
+.eba { animation: birak-sag 1s 0.6s var(--egri) backwards; }
 @keyframes belir { from { opacity: 0; } }
 @keyframes birak-sol { from { opacity: 0; scale: 1.09; rotate: -4deg; translate: -30px -24px; } }
 @keyframes birak-sag { from { opacity: 0; scale: 1.09; rotate: 4deg; translate: 30px -24px; } }
