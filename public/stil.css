@@ -13,8 +13,8 @@
   --lime: #c6f432;
   --egri: cubic-bezier(0.2, 0.7, 0.2, 1);
   --bosluk: clamp(16px, 3vw, 44px);
-  /* kutular 4:3; başlıkla birlikte tek ekrana sığar */
-  --kutu-en: min((100vw - 3 * var(--bosluk)) / 2, (100svh - 250px) * 4 / 3, 860px);
+  /* kutular 4:3, iki sıra; başlık ve dört kutu birlikte tek ekrana sığar */
+  --kutu-en: min((100vw - 3 * var(--bosluk)) / 2, (100svh - 200px - var(--bosluk) - clamp(24px, 4svh, 44px)) / 2 * 4 / 3, 860px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -33,8 +33,8 @@ main {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(24px, 5svh, 56px);
-  padding: 32px var(--bosluk);
+  gap: clamp(24px, 4svh, 44px);
+  padding: 28px var(--bosluk);
 }
 h1 {
   margin: 0;
@@ -47,7 +47,7 @@ h1 {
 /* ---------- Kutular ---------- */
 .kutular {
   display: grid;
-  grid-template-columns: repeat(2, minmax(280px, var(--kutu-en)));
+  grid-template-columns: repeat(2, minmax(240px, var(--kutu-en)));
   gap: var(--bosluk);
 }
 .kutu {
