@@ -49,6 +49,13 @@ export default {
     }
     // CHT arama sonuçlarına girmez.
     sonuc.headers.set('x-robots-tag', 'noindex, nofollow');
+    // Ana sitedeki güvenlik başlıkları CHT'de de olsun: başka sitenin çerçevesine konamaz, tür tahmini yapılmaz.
+    // (Tam içerik politikası Google girişini bozacağı için yalnız çerçeve kuralı var.)
+    sonuc.headers.set('x-frame-options', 'DENY');
+    sonuc.headers.set('content-security-policy', "frame-ancestors 'none'; object-src 'none'; base-uri 'self'");
+    sonuc.headers.set('x-content-type-options', 'nosniff');
+    sonuc.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
+    sonuc.headers.set('permissions-policy', 'microphone=(), geolocation=()');
     return sonuc;
   },
 };
