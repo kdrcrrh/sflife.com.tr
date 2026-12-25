@@ -13,13 +13,10 @@ export default defineConfig({
 				enabled: true,
 			},
 		},
-		// public/ klasörü olduğu gibi yayınlanır. Yalnız /cht istekleri src/index.js'e gider.
+		// Bütün istekler src/index.js'e gider: scafl.com.tr'ye yönlendirilir.
 		assets: {
 			notFoundHandling: "404-page",
-			runWorkerFirst: [
-				"/cht",
-				"/cht/*",
-			],
+			runWorkerFirst: true,
 		},
 		env: {
 			ASSETS: bindings.assets(),
