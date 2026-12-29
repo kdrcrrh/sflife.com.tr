@@ -6,18 +6,20 @@
   <title>CRRH-DOC · Okul Belgesi Oluştur</title>
   <meta name="description" content="Öğretmenler için hazır okul belgesi şablonları: bilgileri yazın, hazır cümleleri seçin, Word ya da PDF indirin. Üyelik gerekmez.">
   <meta name="theme-color" content="#13261f">
-  <link rel="icon" href="../simge.svg">
-  <link rel="stylesheet" href="stil.css?v=3">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stil.css?v=4">
 </head>
 <body>
   <header class="ust">
     <button type="button" id="geri" class="geri" hidden>← Geri</button>
+    <img class="logo" src="logo.svg" alt="" width="40" height="40">
     <h1 id="baslik">CRRH-DOC</h1>
     <label class="tema"><span class="gizli-yazi">Renk</span><select id="tema" aria-label="Renk Paleti"></select></label>
   </header>
 
   <main id="ekran-giris" hidden>
     <form id="giris-formu" class="kart form">
+      <img class="buyuk-logo" src="logo.svg" alt="CRRH-DOC logosu" width="96" height="96">
       <h2>Belgeleriniz İçin Bilgiler</h2>
       <p class="soluk">Üyelik yok. Bu bilgiler yalnız bu oturumda, cihazınızda tutulur.</p>
       <label>Okulun Adı<input id="g-okul" required maxlength="120" autocomplete="off" placeholder="Ör. Atatürk Anadolu Lisesi"></label>
