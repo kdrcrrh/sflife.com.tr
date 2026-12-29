@@ -81,21 +81,32 @@
   }
   function dugme(metin, sinif, is) { var d = yap('button', sinif, metin); d.type = 'button'; d.onclick = is; return d; }
   function cip(metin, secik, is) { var d = dugme(metin, 'cip', is); if (secik != null) d.setAttribute('aria-pressed', secik); return d; }
-  // Hazır seçenekler: listeden seçilir, listede yoksa yazılır.
+  // Hazır seçenekler: listeden seçilir, listede yoksa yazılır. liste öğesi yazı ya da [küme adı, yazılar].
+  function secmeli(ad, liste, deger, degisti) {
+    var kap = yap('div', 'alan secmeli'), s = yap('select'), e = yazi('', { value: deger || '' }), hepsi = [];
+    function ekle(yer, v, m) { var o = yap('option', '', m); o.value = v; yer.appendChild(o); }
+    ekle(s, '', 'Seçin…');
+    liste.forEach(function (x) {
+      if (!Array.isArray(x)) { hepsi.push(x); return ekle(s, x, x); }
+      var g = yap('optgroup'); g.label = x[0]; x[1].forEach(function (y) { hepsi.push(y); ekle(g, y, y); }); s.appendChild(g);
+    });
+    ekle(s, '*', 'Kendim Yazacağım');
+    s.value = !deger ? '' : hepsi.indexOf(deger) !== -1 ? deger : '*';
+    e.hidden = s.value !== '*'; e.setAttribute('aria-label', ad);
+    e.oninput = function () { degisti(e.value.trim()); };
+    s.onchange = function () { var d = s.value === '*'; e.hidden = !d; degisti(d ? e.value.trim() : s.value); if (d) e.focus(); };
+    kap.append(etiketli(ad, s), e); return kap;
+  }
   function menulu(a) {
-    var e = girdi('text', a.k);
-    if (!a.l || !a.l.length) return etiketli(a.ad, e);
-    var kap = yap('div', 'alan'), s = yap('select');
-    [['', 'Seçin…']].concat(a.l.map(function (x) { return [x, x]; }), [['*', 'Kendim Yazacağım']]).forEach(function (x) { var o = yap('option', '', x[1]); o.value = x[0]; s.appendChild(o); });
-    s.value = !degerler[a.k] ? '' : a.l.indexOf(degerler[a.k]) !== -1 ? degerler[a.k] : '*';
-    e.hidden = s.value !== '*'; e.setAttribute('aria-label', a.ad);
-    s.onchange = function () { var d = s.value === '*'; e.hidden = !d; degerler[a.k] = d ? e.value.trim() : s.value; if (d) e.focus(); };
-    kap.append(etiketli(a.ad, s), e); return kap;
+    if (!a.l || !a.l.length) return etiketli(a.ad, girdi('text', a.k));
+    return secmeli(a.ad, a.l, degerler[a.k], function (v) { degerler[a.k] = v; });
   }
   function kisiListesi(a) {
     var ogretmen = a.t === 'ogretmenler', l = degerler[a.k] = degerler[a.k] || [];
     var k = yap('div', 'alan kisiler'), baslik = yap('p', 'alan-adi'), cipler = yap('div', 'cipler'), satir = yap('div', 'ekle-satir');
-    var kutular = (ogretmen ? [['ad', 'Adı Soyadı'], ['brans', 'Branşı']] : [['sinif', 'Sınıfı'], ['no', 'Okul No'], ['ad', 'Adı Soyadı']]).map(function (x) {
+    var sinif = '';
+    if (!ogretmen) satir.appendChild(secmeli('Sınıfı', CRRH.siniflar, '', function (v) { sinif = v; }));
+    var kutular = (ogretmen ? [['ad', 'Adı Soyadı'], ['brans', 'Branşı']] : [['no', 'Okul No'], ['ad', 'Adı Soyadı']]).map(function (x) {
       var e = yazi(x[1], { maxLength: 80 }); e.setAttribute('aria-label', x[1]); e.dataset.k = x[0];
       e.onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ekle(); } };
       satir.appendChild(e); return e;
@@ -109,10 +120,10 @@
     }
     function ekle() {
       var x = {}; kutular.forEach(function (e) { x[e.dataset.k] = e.value.trim(); });
-      var ad = kutular[kutular.length - (ogretmen ? 2 : 1)];
-      if (!x.ad) return ad.focus();
-      l.push(x); kutular.forEach(function (e) { if (e.dataset.k !== 'sinif') e.value = ''; }); ciz();   // sınıf kalır: aynı sınıftan art arda yazılır
-      (ogretmen ? kutular[0] : kutular[1]).focus();
+      if (!x.ad) return kutular[ogretmen ? 0 : 1].focus();
+      if (!ogretmen) x.sinif = sinif;   // sınıf menüde kalır: aynı sınıftan art arda yazılır
+      l.push(x); kutular.forEach(function (e) { e.value = ''; }); ciz();
+      kutular[0].focus();
     }
     satir.appendChild(dugme('Ekle', 'kucuk', ekle));
     var toplu = yap('details'), ta = yap('textarea'); ta.rows = 6;
@@ -160,7 +171,7 @@
     if (a.t === 'ogrenci') {
       var o = degerler.ogrenci = degerler.ogrenci || { ad: '', no: '', sinif: '' }, al = yap('div', 'iki');
       var kutu = function (alan, ad) { var e = yazi('', { maxLength: 80, value: o[alan] }); e.oninput = function () { o[alan] = e.value.trim(); }; return etiketli(ad, e); };
-      al.append(kutu('sinif', 'Sınıfı'), kutu('no', 'Okul No'));
+      al.append(secmeli('Sınıfı', CRRH.siniflar, o.sinif, function (v) { o.sinif = v; }), kutu('no', 'Okul No'));
       k.append(kutu('ad', 'Öğrencinin Adı Soyadı'), al); return k;
     }
     return kisiListesi(a);

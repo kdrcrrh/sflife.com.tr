@@ -59,6 +59,16 @@ var CRRH = (function () {
   function doldur(l, n, sutun) { if (l.length) return l; var b = []; for (var i = 0; i < n; i++) b.push([i + 1].concat(new Array(sutun - 1).fill(''))); return b; }
 
   // ─────────── ALANLAR ───────────
+  var SINIFLAR = [5, 6, 7, 8, 9, 10, 11, 12].reduce(function (l, n) { return l.concat(['A', 'B', 'C', 'D', 'E'].map(function (h) { return n + '/' + h; })); }, []);
+  // Ortaokul ve liselerde yürütülen çalışmalar (EBAP ölçütlerindeki başlıklar). Menüde kümeli görünür, listede yoksa elle yazılır.
+  var FAALIYET = [
+    ['Proje ve Bilim', ['Proje Çalışması', 'Performans Çalışması', 'TÜBİTAK 2204-A Lise Araştırma Projeleri', 'TÜBİTAK 2204-B Ortaokul Araştırma Projeleri', 'TÜBİTAK 4006 Bilim Fuarı', 'TÜBİTAK Bilim Olimpiyatları', 'TÜBİTAK Bilim Söyleşisi', 'TEKNOFEST Yarışmaları', 'eTwinning Projesi', 'Erasmus+ Projesi', 'STEM ve Scientix Etkinliği', 'Okul Tarafından Geliştirilen Proje', 'Çevre, İnovasyon ve Sıfır Atık Projesi']],
+    ['Akademik Gelişim ve Okuma', ['Okuma Etkinliği', 'Kütüphane Etkinliği', 'Alan Uzmanıyla Öğrenci Buluşması', 'Mentorluk Çalışması', 'Destekleme ve Yetiştirme Kursu', 'Deneme Sınavı Uygulaması', 'Seminer', 'Atölye Çalışması']],
+    ['Kültür, Sanat ve Gezi', ['Okul Dışı Öğrenme Gezisi', 'Kültürel Miras ve Değer Bilinci Etkinliği', 'Müze ve Ören Yeri Ziyareti', 'Sanat ve Estetik Etkinliği', 'Tiyatro, Sinema ya da Konser Etkinliği', 'Sergi', 'Belirli Gün ve Hafta Etkinliği', 'Yerel Yarışma', 'Ulusal ya da Uluslararası Yarışma']],
+    ['Sosyal Sorumluluk ve Rehberlik', ['Sosyal Sorumluluk Faaliyeti', 'Sosyal Kulüp Çalışması', 'Bağımlılıkla Mücadele Semineri', 'Meslek ve Üniversite Tanıtımı', 'Veli Bilgilendirme Etkinliği', 'İş Sağlığı ve Güvenliği Çalışması']],
+    ['Spor', ['Okul Sporları Müsabakası', 'Sınıflar Arası Turnuva', 'Spor Etkinliği']],
+    ['Yayın ve İş Birliği', ['Okul Bülteni, E-Dergi ya da E-Gazete', 'Web Sitesi ve Sosyal Medya Çalışması', 'Kurum ve Yerel Yönetim İş Birliği']]
+  ];
   // t: metin, tarih, saat (iki alan), sec (menü), cok (birden çok), uzun (hazır metinli), ogrenci, ogretmen, ogrenciler, ogretmenler, mudur
   var YAKINLIK = ['Anne', 'Baba', 'Vasi', 'Büyükanne', 'Büyükbaba', 'Abla', 'Ağabey'];
   var YER = ['Okul', 'Konferans Salonu', 'Rehberlik Servisi', 'Öğretmenler Odası', 'Sınıf', 'Kütüphane', 'Laboratuvar', 'Spor Salonu', 'Okul Bahçesi', 'Çevrim İçi'];
@@ -67,7 +77,7 @@ var CRRH = (function () {
   function alan(k, ad, t, ek) { return Object.assign({ k: k, ad: ad, t: t || 'metin' }, ek); }
   var ETKINLIK = [alan('tarih', 'Tarih', 'tarih'), alan('saat', 'Saat', 'saat'), alan('yer', 'Yer', 'metin', { l: YER }), alan('sayi', 'Katılımcı Sayısı', 'sayi')];
   function etkinlikSatirlari(v) { return [['Tarih', tarihYaz(v.tarih), 'Saat', saat(v)], ['Yer', v.yer, 'Katılımcı Sayısı', v.sayi]]; }
-  var LISTE_UST = [alan('ad', 'Etkinliğin Adı', 'metin', { ekip: 1 }), alan('tarih', 'Tarih', 'tarih'), alan('yer', 'Yer', 'metin', { l: YER })];
+  var LISTE_UST = [alan('ad', 'Etkinliğin Adı', 'metin', { l: FAALIYET }), alan('tarih', 'Tarih', 'tarih'), alan('yer', 'Yer', 'metin', { l: YER })];
   function listeUst(B, v, ad) { B.bilgi([[ad || 'Etkinliğin Adı', v.ad], ['Tarih', tarihYaz(v.tarih), 'Yer', v.yer]], 0.7); }
 
   var BELGELER = [
@@ -128,12 +138,12 @@ var CRRH = (function () {
         B.liste(['Sıra', 'Velinin Adı Soyadı', 'Öğrencinin Adı Soyadı', 'Sınıfı', 'İmza'], [1.2, 5.2, 5.2, 1.9, 3.5], doldur((v.kisiler || []).map(function (k, i) { return [i + 1, '', k.ad, k.sinif, '']; }), 22, 5), 0.68);
         B.imzalar([[v.ogretmen, 'Etkinlik Sorumlusu'], [v.mudur, 'Okul Müdürü']]);
       } },
-    { ad: 'Faaliyet / Etkinlik Tutanağı', a: [alan('ad', 'Faaliyetin Adı', 'metin', { ekip: 1 })].concat(ETKINLIK, [alan('ogretmen', 'Sorumlu Öğretmen', 'ogretmen'), alan('kulup', 'Sınıf / Kulüp'), alan('kurum', 'İş Birliği Yapılan Kurum veya Kişi'),
+    { ad: 'Faaliyet / Etkinlik Tutanağı', a: [alan('ad', 'Faaliyetin Adı'), alan('tur', 'Faaliyet Türü', 'metin', { l: FAALIYET })].concat(ETKINLIK, [alan('ogretmen', 'Sorumlu Öğretmen', 'ogretmen'), alan('kulup', 'Sınıf / Kulüp', 'metin', { l: SINIFLAR }), alan('kurum', 'İş Birliği Yapılan Kurum veya Kişi'),
       alan('amac', 'Faaliyetin Amacı', 'uzun', { l: ['Öğrencilerin araştırma ve üretme becerilerini geliştirmek.', 'Öğrencilerin takım çalışması deneyimi kazanmasını sağlamak.', 'Öğrencileri ulusal ve uluslararası yarışmalara hazırlamak.', 'Öğrencilerin sosyal ve kültürel gelişimini desteklemek.'] }), alan('calisma', 'Yapılan Çalışmalar', 'uzun', { l: ['Görev dağılımı yapılmıştır.', 'Hazırlık çalışmaları tamamlanmıştır.', 'Öğrenciler çalışmalarını sunmuştur.', 'Uygulama ve atölye çalışması yapılmıştır.', 'Sonuçlar birlikte değerlendirilmiştir.'] }), alan('sonuc', 'Sonuç ve Değerlendirme', 'uzun', { l: SONUC }),
       alan('ekler', 'Ekler', 'cok', { l: ['Fotoğraf', 'Katılım Listesi', 'Resmî Yazı / Onay'], diger: 1 }), alan('foto', 'Fotoğraf Adedi', 'sayi'), alan('gorevli', 'Görevli Öğretmen', 'ogretmen'), MUDUR]),
       yap: function (B, v) {
         B.antet('FAALİYET / ETKİNLİK TUTANAĞI');
-        B.bilgi([['Faaliyetin Adı', v.ad]].concat(etkinlikSatirlari(v), [['Sorumlu Öğretmen', v.ogretmen, 'Sınıf / Kulüp', v.kulup], ['İş Birliği Yapılan Kurum veya Kişi', v.kurum]]));
+        B.bilgi([['Faaliyetin Adı', v.ad], ['Faaliyet Türü', v.tur]].concat(etkinlikSatirlari(v), [['Sorumlu Öğretmen', v.ogretmen, 'Sınıf / Kulüp', v.kulup], ['İş Birliği Yapılan Kurum veya Kişi', v.kurum]]));
         B.alanlar([['Faaliyetin Amacı', v.amac, 2.2], ['Yapılan Çalışmalar', v.calisma, 5], ['Sonuç ve Değerlendirme', v.sonuc, 3]]);
         B.p(ekler(['Fotoğraf', 'Katılım Listesi', 'Resmî Yazı / Onay'], v), { ara: 6 });
         B.p('Yukarıda bilgileri yazılı faaliyet gerçekleştirilmiş, bu tutanak düzenlenerek imza altına alınmıştır.', { ara: 8 });
@@ -145,13 +155,13 @@ var CRRH = (function () {
         B.liste(['Sıra', 'Sınıfı', 'Okul No', 'Adı Soyadı', 'İmza'], [1.2, 2.2, 2.4, 7.2, 4], doldur((v.kisiler || []).map(function (k, i) { return [i + 1, k.sinif, k.no, k.ad, '']; }), 22, 5), 0.68);
         B.imzalar([[v.ogretmen, 'Sorumlu Öğretmen'], [v.mudur, 'Okul Müdürü']]);
       } },
-    { ad: 'Öğretmen Katılım Listesi', a: [alan('ad', 'Eğitimin / Etkinliğin Adı')].concat(LISTE_UST.slice(1), [alan('hocalar', 'Öğretmenler', 'ogretmenler'), alan('ogretmen', 'Sorumlu', 'ogretmen'), MUDUR]),
+    { ad: 'Öğretmen Katılım Listesi', a: [alan('ad', 'Eğitimin / Etkinliğin Adı', 'metin', { l: ['Mesleki Gelişim Semineri', 'ÖBA Eğitimi', 'Öğretmenler Kurulu Toplantısı', 'Zümre Toplantısı', 'Sosyal ve Kültürel Etkinlik', 'İş Sağlığı ve Güvenliği Eğitimi'] })].concat(LISTE_UST.slice(1), [alan('hocalar', 'Öğretmenler', 'ogretmenler'), alan('ogretmen', 'Sorumlu', 'ogretmen'), MUDUR]),
       yap: function (B, v) {
         B.antet('ÖĞRETMEN KATILIM LİSTESİ'); listeUst(B, v, 'Eğitimin / Etkinliğin Adı');
         B.liste(['Sıra', 'Adı Soyadı', 'Branşı', 'İmza'], [1.2, 6.8, 5, 4], doldur((v.hocalar || []).map(function (h, i) { return [i + 1, h.ad, h.brans, '']; }), 22, 4), 0.68);
         B.imzalar([[v.ogretmen, 'Sorumlu'], [v.mudur, 'Okul Müdürü']]);
       } },
-    { ad: 'Faaliyet İzin Yazısı', a: [alan('tarih', 'Yazının Tarihi', 'tarih'), alan('ad', 'Faaliyetin Adı', 'metin', { ekip: 1 }), alan('gun', 'Faaliyet Tarihi', 'tarih'), alan('dersler', 'Ders Saatleri', 'cok', { l: ['1', '2', '3', '4', '5', '6', '7', '8'] }), alan('calisma', 'Katılacakları Çalışma', 'metin', { l: ['Hazırlık', 'Sunum', 'Prova', 'Proje', 'Yarışma', 'Seminer'] }), alan('kisiler', 'Öğrenciler', 'ogrenciler'), MUDUR],
+    { ad: 'Faaliyet İzin Yazısı', a: [alan('tarih', 'Yazının Tarihi', 'tarih'), alan('ad', 'Faaliyetin Adı', 'metin', { l: FAALIYET }), alan('gun', 'Faaliyet Tarihi', 'tarih'), alan('dersler', 'Ders Saatleri', 'cok', { l: ['1', '2', '3', '4', '5', '6', '7', '8'] }), alan('calisma', 'Katılacakları Çalışma', 'metin', { l: ['Hazırlık', 'Sunum', 'Prova', 'Proje', 'Deney', 'Atölye', 'Antrenman', 'Müsabaka', 'Yarışma', 'Seminer', 'Gezi'] }), alan('kisiler', 'Öğrenciler', 'ogrenciler'), MUDUR],
       yap: function (B, v) {
         B.antet('FAALİYET İZİN YAZISI');
         B.p('Tarih: ' + tarihYaz(v.tarih), { hiza: 'r', ara: 4 });
@@ -162,7 +172,7 @@ var CRRH = (function () {
         B.liste(['Sıra', 'Sınıf', 'Okul No', 'Adı Soyadı'], [1.8, 2.8, 3.2, 9.2], doldur((v.kisiler || []).map(function (k, i) { return [i + 1, k.sinif, k.no, k.ad]; }), 16, 4), 0.64);
         B.mudurSag(v.mudur, v.tarih || '');
       } },
-    { ad: 'Veli İzin Belgesi', a: [alan('ogrenci', 'Öğrenci', 'ogrenci'), alan('ad', 'Faaliyetin Adı', 'metin', { ekip: 1 }), alan('yer', 'Faaliyetin Yeri'), alan('gidis', 'Gidiş Tarihi', 'tarih'), alan('gidisSaat', 'Gidiş Saati', 'zaman'), alan('donus', 'Dönüş Tarihi', 'tarih'), alan('donusSaat', 'Dönüş Saati', 'zaman'), alan('ulasim', 'Ulaşım Şekli', 'metin', { l: ['Okul Servisi', 'Kiralık Otobüs', 'Toplu Taşıma', 'Yürüyerek', 'Veli Aracı'] }), alan('ogretmen', 'Sorumlu Öğretmen', 'ogretmen'), alan('veli', 'Velinin Adı Soyadı'), alan('yakin', 'Yakınlığı', 'metin', { l: YAKINLIK }), alan('tel', 'Telefon', 'tel'), alan('acil', 'Acil Durum Telefonu', 'tel'), alan('tarih', 'Belge Tarihi', 'tarih'), MUDUR],
+    { ad: 'Veli İzin Belgesi', a: [alan('ogrenci', 'Öğrenci', 'ogrenci'), alan('ad', 'Faaliyetin Adı', 'metin', { l: FAALIYET }), alan('yer', 'Faaliyetin Yeri'), alan('gidis', 'Gidiş Tarihi', 'tarih'), alan('gidisSaat', 'Gidiş Saati', 'zaman'), alan('donus', 'Dönüş Tarihi', 'tarih'), alan('donusSaat', 'Dönüş Saati', 'zaman'), alan('ulasim', 'Ulaşım Şekli', 'metin', { l: ['Okul Servisi', 'Kiralık Otobüs', 'Toplu Taşıma', 'Yürüyerek', 'Veli Aracı'] }), alan('ogretmen', 'Sorumlu Öğretmen', 'ogretmen'), alan('veli', 'Velinin Adı Soyadı'), alan('yakin', 'Yakınlığı', 'metin', { l: YAKINLIK }), alan('tel', 'Telefon', 'tel'), alan('acil', 'Acil Durum Telefonu', 'tel'), alan('tarih', 'Belge Tarihi', 'tarih'), MUDUR],
       yap: function (B, v, o) {
         function an(g, s) { return g || s ? [g ? tarihYaz(g) : '', s].filter(Boolean).join(' / ') : ''; }
         B.antet('VELİ İZİN BELGESİ');
@@ -190,7 +200,7 @@ var CRRH = (function () {
   // Değer: alanın k'sı, @ad, @sinifNo, @siniflar ya da içinde {k|boşken yazılacak} geçen yazı ({k:k} küçük harfle). Listede sütun: [başlık, en, sira | ad | no | sinif | brans | ''].
   var SINAV = ['1. Dönem 1. Yazılı', '1. Dönem 2. Yazılı', '2. Dönem 1. Yazılı', '2. Dönem 2. Yazılı', 'Uygulama Sınavı', 'Deneme Sınavı'];
   var SINAV_UST = [alan('ders', 'Ders'), alan('sinav', 'Sınav', 'metin', { l: SINAV })], S_YER = alan('yer', 'Sınav Yeri', 'metin', { l: ['Sınıf', 'Konferans Salonu', 'Kütüphane', 'Laboratuvar'] });
-  var SINIF = alan('sinif', 'Sınıf', 'metin', { sinif: 1 }), OGRENCILER = alan('kisiler', 'Öğrenciler', 'ogrenciler'), YARDIMCI = alan('yardimci', 'Müdür Yardımcısı'), ULASIM = ['Okul Servisi', 'Kiralık Otobüs', 'Toplu Taşıma', 'Yürüyerek'];
+  var SINIF = alan('sinif', 'Sınıf', 'metin', { l: SINIFLAR }), OGRENCILER = alan('kisiler', 'Öğrenciler', 'ogrenciler'), YARDIMCI = alan('yardimci', 'Müdür Yardımcısı'), ULASIM = ['Okul Servisi', 'Kiralık Otobüs', 'Toplu Taşıma', 'Yürüyerek'];
   var K_SINIF = ['Sınıfı', 2, 'sinif'], K_NO = ['Okul No', 2.2, 'no'];
   BELGELER.push(
     { ad: 'Olay / Disiplin Tutanağı', a: [alan('tarih', 'Olay Tarihi', 'tarih'), alan('zaman', 'Olay Saati', 'zaman'), alan('yer', 'Olayın Yeri', 'metin', { l: ['Sınıf', 'Koridor', 'Okul Bahçesi', 'Kantin', 'Laboratuvar', 'Spor Salonu', 'Pansiyon', 'Okul Dışı'] }),
@@ -233,10 +243,10 @@ var CRRH = (function () {
       y: [['antet', 'GEZİ SONUÇ RAPORU'], ['bilgi', [['Gezinin Adı', 'ad'], ['Gidilen Yer', 'yer'], ['Gidiş Tarihi', 'gidis', 'Dönüş Tarihi', 'donus'], ['Katılan Öğrenci Sayısı', 'sayi', 'Ulaşım Şekli', 'ulasim']]], ['alanlar', [['Yapılan Çalışmalar', 'calisma', 5], ['Öğrencilere Katkısı', 'kazanim', 3.2], ['Karşılaşılan Güçlükler', 'sorun', 2.2], ['Sonuç ve Öneriler', 'sonuc', 3]]], ['imzalar', [['ogretmen', 'Gezi Sorumlusu'], ['gorevli', 'Görevli Öğretmen'], ['mudur', 'Okul Müdürü']]]] },
     { ad: 'Proje / Performans Görevi Teslim Tutanağı', a: [alan('ders', 'Ders'), alan('tur', 'Görevin Türü', 'cok', { l: ['Proje', 'Performans Çalışması'], diger: 1 }), alan('konu', 'Görevin Konusu'), alan('tarih', 'Son Teslim Tarihi', 'tarih'), OGRENCILER, alan('ogretmen', 'Ders Öğretmeni', 'ogretmen'), MUDUR],
       y: [['antet', 'PROJE / PERFORMANS GÖREVİ TESLİM TUTANAĞI'], ['bilgi', [['Ders', 'ders', 'Son Teslim Tarihi', 'tarih'], ['Görevin Türü', 'tur'], ['Görevin Konusu', 'konu']], 0.7], ['liste', 'kisiler', [K_SINIF, K_NO, ['Adı Soyadı', 5.6, 'ad'], ['Teslim Tarihi', 3, ''], ['İmza', 3, '']], 22, 0.62], ['imzalar', [['ogretmen', 'Ders Öğretmeni'], ['mudur', 'Okul Müdürü']]]] },
-    { ad: 'Başarı Belgesi', yatay: 1, a: [OGRENCILER, alan('ad', 'Başarı Gösterilen Çalışma', 'metin', { ekip: 1 }), alan('tarih', 'Belge Tarihi', 'tarih'), alan('ogretmen', 'Sorumlu Öğretmen', 'ogretmen'), MUDUR],
-      y: [['belge', 'BAŞARI BELGESİ', '{ad|……………………………………………………} çalışmasında gösterdiğin başarıdan dolayı seni kutlar, başarılarının devamını dileriz.']] },
-    { ad: 'Katılım Belgesi', yatay: 1, a: [alan('ad', 'Faaliyetin Adı', 'metin', { ekip: 1 }), OGRENCILER, alan('tarih', 'Belge Tarihi', 'tarih'), alan('ogretmen', 'Sorumlu Öğretmen', 'ogretmen'), MUDUR],
-      y: [['belge', 'KATILIM BELGESİ', '{ad|……………………………………………………} çalışmasına katılarak gösterdiğin ilgi ve emek için teşekkür ederiz.']] },
+    { ad: 'Başarı Belgesi', yatay: 1, a: [OGRENCILER, alan('ad', 'Başarı Gösterilen Çalışma', 'metin', { l: FAALIYET }), alan('tarih', 'Belge Tarihi', 'tarih'), alan('ogretmen', 'Sorumlu Öğretmen', 'ogretmen'), MUDUR],
+      y: [['belge', 'BAŞARI BELGESİ', '{ad|……………………………………………………} kapsamında gösterdiğin başarıdan dolayı seni kutlar, başarılarının devamını dileriz.']] },
+    { ad: 'Katılım Belgesi', yatay: 1, a: [alan('ad', 'Faaliyetin Adı', 'metin', { l: FAALIYET }), OGRENCILER, alan('tarih', 'Belge Tarihi', 'tarih'), alan('ogretmen', 'Sorumlu Öğretmen', 'ogretmen'), MUDUR],
+      y: [['belge', 'KATILIM BELGESİ', '{ad|……………………………………………………} kapsamındaki çalışmalara katılarak gösterdiğin ilgi ve emek için teşekkür ederiz.']] },
     { ad: 'Malzeme / Zimmet Teslim Tutanağı', a: [alan('tarih', 'Teslim Tarihi', 'tarih'), alan('yer', 'Kullanılacağı Yer'), alan('malzeme', 'Malzemeler (Her Satıra: Ad, Adet, Açıklama)', 'uzun', { l: [] }), alan('eden', 'Teslim Eden', 'ogretmen'), alan('ogretmen', 'Teslim Alan', 'ogretmen'), MUDUR],
       y: [['antet', 'MALZEME TESLİM TUTANAĞI'], ['bilgi', [['Teslim Tarihi', 'tarih', 'Kullanılacağı Yer', 'yer']]], ['satirlar', 'malzeme', [['Malzemenin Adı', 7.6], ['Adet', 2], ['Seri No / Açıklama', 6.2]], 14, 0.7], ['p', 'Yukarıda adı ve adedi yazılı malzemeler sağlam ve eksiksiz olarak teslim edilmiş, teslim alınmıştır.', { ara: 8 }], ['imzalar', [['eden', 'Teslim Eden'], ['ogretmen', 'Teslim Alan'], ['mudur', 'Okul Müdürü']]]] },
     { ad: 'Nöbet Günlük Raporu', a: [alan('tarih', 'Nöbet Tarihi', 'tarih'), alan('yer', 'Nöbet Yeri', 'metin', { l: ['Bahçe', 'Giriş Kat', '1. Kat', '2. Kat', '3. Kat', 'Kantin', 'Pansiyon'] }), alan('ogretmen', 'Nöbetçi Öğretmen', 'ogretmen'), alan('gorevli', 'Nöbetçi Öğretmen', 'ogretmen'), alan('bosDers', 'Boş Geçen Dersler ve Yapılan Görevlendirme', 'uzun', { l: ['Boş geçen ders olmamıştır.'] }),
@@ -433,5 +443,5 @@ var CRRH = (function () {
     return l;
   }
 
-  return { belgeler: BELGELER, kurum: KURUM, parcala: parcala, docx: docx, tuvaller: tuvaller, tarihYaz: tarihYaz };
+  return { siniflar: SINIFLAR, belgeler: BELGELER, kurum: KURUM, parcala: parcala, docx: docx, tuvaller: tuvaller, tarihYaz: tarihYaz };
 })();

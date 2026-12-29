@@ -52,6 +52,9 @@ button:disabled { opacity: .5; }
 .ekle-satir { display: flex; flex-wrap: wrap; gap: 8px; }
 .ekle-satir input { flex: 1 1 90px; width: auto; }
 .ekle-satir input[data-k=ad] { flex: 3 1 180px; }
+.ekle-satir .secmeli { flex: 1 0 100%; }
+.ekle-satir .secmeli input { flex: none; width: 100%; }
+.iki { align-items: start; }
 summary { cursor: pointer; color: var(--yesil); font-weight: 700; padding: 6px 0; }
 details textarea { margin-bottom: 8px; }
 .kurum { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 0; font-weight: 700; color: var(--yesil); }
