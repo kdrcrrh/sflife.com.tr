@@ -165,8 +165,10 @@
     }));
     k.append(baslik, cipler, satir, toplu); ciz(); return k;
   }
+  function bugun() { var t = new Date(), iki = function (s) { return ('0' + s).slice(-2); }; return t.getFullYear() + '-' + iki(t.getMonth() + 1) + '-' + iki(t.getDate()); }
   function alanCiz(a) {
     var k = yap('div', 'alan');
+    if (a.t === 'tarih' && degerler[a.k] === undefined) degerler[a.k] = bugun();   // silinirse boş kalır
     if (a.t === 'tarih' || a.t === 'zaman') return etiketli(a.ad, girdi(a.t === 'tarih' ? 'date' : 'time', a.k));
     if (a.t === 'sayi') return etiketli(a.ad, girdi('number', a.k, { min: 0, inputMode: 'numeric' }));
     if (a.t === 'tel') return etiketli(a.ad, girdi('tel', a.k, { maxLength: 20 }));
