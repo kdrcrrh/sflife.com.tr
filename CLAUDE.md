@@ -5,7 +5,7 @@ Kodun tek kaynağı bu deponun `main` dalıdır. İşe `git pull --ff-only` ile 
 **Depo herkese açık:** okul, öğretmen, öğrenci, veli verisi, anahtar ya da şifre KONMAZ.
 
 ## Adresler
-- `src/index.js`: kök adreste kişisel site (`public/site/`, İngilizce; kişi, proje, etkinlik ya da okul adı konmaz) ve `/crrhdoc/` sunulur; diğer adresler ana sayfaya döner. `public/` içindeki eski sayfalar sunulmaz. `public/site/*.html` ve `site.css` yereldeki `SFLIFE/MARKA/uret.py` + `yayin.py` ile üretilir.
+- `src/index.js`: kök adreste kişisel site (`public/site/`, İngilizce; kişi, proje, etkinlik ya da okul adı konmaz) ve `/crrhdoc/` sunulur; diğer adresler ana sayfaya döner. `public/site/*.html` ve `site.css` yereldeki `SFLIFE/MARKA/uret.py` + `yayin.py` ile üretilir.
 
 ## CRRH-DOC (üyeliksiz okul belgesi uygulaması)
 - `public/crrhdoc/`: `belge.js` şablonlar ve Word/PDF, `uygulama.js` ekranlar ve form, `pdf.js` PDF ve indirme, `stil.css` görünüm ve renk paletleri. Derleme yok.

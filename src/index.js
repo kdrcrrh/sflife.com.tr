@@ -1,5 +1,5 @@
 // sflife.com.tr: kişisel site (public/site) ve CRRH-DOC belge uygulaması (public/crrhdoc).
-// Diğer bütün adresler ana sayfaya döner. public/ içindeki eski sayfalar sunulmaz.
+// Diğer bütün adresler ana sayfaya döner.
 const SAYFA = /^\/(classroom|global|studio|lab|about)(\.html)?$/;
 const ACIK = /^\/(site\/|crrhdoc\/|yazi\/|(simge\.svg|robots\.txt|sitemap\.xml)$)/;
 

@@ -9,8 +9,5 @@
 /yazi/*
   Cache-Control: public, max-age=31536000, immutable
 
-/gorseller/*
-  Cache-Control: public, max-age=604800
-
 /crrhdoc/crrh-doc.apk
   Content-Type: application/vnd.android.package-archive
