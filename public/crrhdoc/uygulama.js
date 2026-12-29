@@ -18,7 +18,7 @@
   // ─────────── OKUL TÜRÜ ───────────
   // Seçilen tür ad kutusunun sonuna yazılır; kullanıcı yalnız okulun özel adını ekler.
   var TURLER = [['Ortaokul', ['Ortaokulu', 'İmam Hatip Ortaokulu', 'Yatılı Bölge Ortaokulu']],
-    ['Lise', ['Anadolu Lisesi', 'Fen Lisesi', 'Sosyal Bilimler Lisesi', 'Anadolu İmam Hatip Lisesi', 'Mesleki ve Teknik Anadolu Lisesi', 'Çok Programlı Anadolu Lisesi', 'Güzel Sanatlar Lisesi', 'Spor Lisesi']],
+    ['Lise', ['Anadolu Lisesi', 'Fen Lisesi', 'Sosyal Bilimler Lisesi', 'Anadolu İmam Hatip Lisesi', 'Proje İmam Hatip Lisesi', 'Mesleki ve Teknik Anadolu Lisesi', 'Çok Programlı Anadolu Lisesi', 'Güzel Sanatlar Lisesi', 'Spor Lisesi']],
     ['Diğer', ['Anaokulu', 'İlkokulu', 'Özel Eğitim Uygulama Okulu', 'Bilim ve Sanat Merkezi', 'Halk Eğitimi Merkezi']]];
   var turAdlari = [];
   TURLER.forEach(function (k) {
