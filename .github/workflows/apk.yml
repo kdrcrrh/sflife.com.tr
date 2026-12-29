@@ -1,0 +1,43 @@
+# CRRH-DOC APK'sı. Actions -> APK -> Run workflow ya da main'e giden commit başlığında [apk].
+# İmza sırları varsa imzalı APK public/crrhdoc/crrh-doc.apk olarak depoya yazılır (site de onu yayınlar);
+# yoksa yalnız deneme APK'sı üretilir ve çalışmanın ekine konur.
+name: APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: apk
+jobs:
+  apk:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[apk]')
+    runs-on: ubuntu-latest
+    env:
+      IMZA_JKS: ${{ secrets.CRRHDOC_JKS_BASE64 }}
+      IMZA_SIFRE: ${{ secrets.CRRHDOC_SIFRE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: İmza anahtarını hazırla
+        if: env.IMZA_JKS != '' && env.IMZA_SIFRE != ''
+        run: |
+          mkdir -p "$RUNNER_TEMP/imza"
+          echo "$IMZA_JKS" | base64 -d > "$RUNNER_TEMP/imza/crrhdoc.jks"
+          echo "sifre=$IMZA_SIFRE" > "$RUNNER_TEMP/imza/imza.properties"
+          echo "IMZA_KLASORU=$RUNNER_TEMP/imza" >> "$GITHUB_ENV"
+      - name: Derle
+        working-directory: android
+        run: bash ./gradlew --console=plain ":app:assemble${{ env.IMZA_KLASORU != '' && 'Release' || 'Debug' }}"
+      - name: İmzalı APK'yı siteye koy
+        if: env.IMZA_KLASORU != '' && github.ref == 'refs/heads/main'
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk public/crrhdoc/crrh-doc.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/crrhdoc/crrh-doc.apk
+          git diff --cached --quiet || { git commit -m "CRRH-DOC APK güncellendi" && git pull --rebase && git push; }
+      - uses: actions/upload-artifact@v4
+        with: { name: crrh-doc-apk, path: android/app/build/outputs/apk/*/*.apk }

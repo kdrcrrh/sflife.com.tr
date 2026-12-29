@@ -1,0 +1,8 @@
+<resources>
+    <color name="koyu">#13261F</color>
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/koyu</item>
+        <item name="android:navigationBarColor">@color/koyu</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>
