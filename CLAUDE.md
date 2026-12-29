@@ -10,7 +10,7 @@ Kodun tek kaynağı bu deponun `main` dalıdır. İşe `git pull --ff-only` ile 
 ## CRRH-DOC (üyeliksiz okul belgesi uygulaması)
 - `public/crrhdoc/`: `belge.js` şablonlar ve Word/PDF, `uygulama.js` ekranlar ve form, `pdf.js` PDF ve indirme, `stil.css` görünüm ve renk paletleri. Derleme yok.
 - Yeni şablon: `belge.js` içindeki `BELGELER` listesine eklenir. Alan türleri ve yazıyla kurulan düzen (`y`) dosyanın içinde anlatılır.
-- Okul adı ve imzacı `KURUM` nesnesinden gelir; şablona sabit okul adı, kişi adı ya da logo yazılmaz.
+- Okul adı, imzacı ve belgeyi oluşturan `KURUM` nesnesinden gelir (açılışta sorulur; yatay olmayan her belgede ikisi de yer alır, bkz. `tamamla`); şablona sabit okul adı, kişi adı ya da logo yazılmaz.
 - Dosya değişince `index.html` içindeki `?v=` sayısı artırılır.
 - Sayfanın güvenlik kuralı (`public/_headers`) satır içi betik ve stile, dış adresten yazı tipine izin vermez.
 - Yerelde deneme: `npm install`, `npm run dev`, `/crrhdoc/`.

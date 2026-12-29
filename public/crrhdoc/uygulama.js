@@ -23,7 +23,7 @@
     scrollTo(0, 0);
   }
   function katalogAc() {
-    el('kurum-ozet').textContent = KURUM.okul + ' · ' + KURUM.yetkili + ' (' + KURUM.unvan + ')';
+    el('kurum-ozet').textContent = KURUM.okul + ' · Oluşturan: ' + KURUM.olusturan + ' · İmza: ' + KURUM.yetkili + ' (' + KURUM.unvan + ')';
     goster('katalog'); onizlemeleriCiz();
   }
   function formAc(i) {
@@ -34,13 +34,14 @@
   window.onpopstate = function (e) { if (!KURUM.okul) return goster('giris'); var i = e.state && e.state.sablon; if (i != null) formAc(i); else katalogAc(); };
   el('geri').onclick = function () { history.back(); };
   el('kurum-degistir').onclick = function () { goster('giris'); };
+  var GIRIS = ['okul', 'yetkili', 'unvan', 'olusturan', 'gorev'];   // KURUM alanları; formdaki kutular g-<ad>
   el('giris-formu').onsubmit = function (e) {
     e.preventDefault();
-    var okul = el('g-okul').value.trim(), yetkili = el('g-yetkili').value.trim(), unvan = el('g-unvan').value.trim();
-    if (!okul || !yetkili || !unvan) return;
-    KURUM.okul = okul; KURUM.yetkili = yetkili; KURUM.unvan = unvan;
-    sakla(sessionStorage, 'crrh-kurum', JSON.stringify([okul, yetkili, unvan]));
-    Object.keys(taslaklar).forEach(function (i) { delete taslaklar[i].mudur; });
+    var d = GIRIS.map(function (k) { return el('g-' + k).value.trim(); });
+    if (d.some(function (x) { return !x; })) return;
+    GIRIS.forEach(function (k, i) { KURUM[k] = d[i]; });
+    sakla(sessionStorage, 'crrh-kurum', JSON.stringify(d));
+    Object.keys(taslaklar).forEach(function (i) { delete taslaklar[i].mudur; delete taslaklar[i].ogretmen; });
     katalogKur(); katalogAc();
   };
 
@@ -64,7 +65,7 @@
       if (bu !== tur) return;
       var x = kartlar.filter(function (k) { return !k.kagit.firstChild; })[0];
       if (!x) { ciziyor = false; return; }
-      var s = CRRH.tuvaller(CRRH.parcala(x.b, { mudur: KURUM.yetkili }), x.b.yatay), t = yap('canvas'), c = t.getContext('2d');
+      var s = CRRH.tuvaller(CRRH.parcala(x.b, { mudur: KURUM.yetkili, ogretmen: KURUM.olusturan }), x.b.yatay), t = yap('canvas'), c = t.getContext('2d');
       t.width = 420; t.height = Math.round(420 * s[0].height / s[0].width); t.setAttribute('aria-hidden', 'true');
       c.imageSmoothingQuality = 'high'; c.drawImage(s[0], 0, 0, t.width, t.height);
       s.forEach(function (y) { y.width = y.height = 0; });
@@ -146,7 +147,7 @@
     if (a.t === 'sayi') return etiketli(a.ad, girdi('number', a.k, { min: 0, inputMode: 'numeric' }));
     if (a.t === 'tel') return etiketli(a.ad, girdi('tel', a.k, { maxLength: 20 }));
     if (a.t === 'saat') { k.className = 'iki'; k.append(etiketli(a.ad + ' (Başlangıç)', girdi('time', 'saat1')), etiketli(a.ad + ' (Bitiş)', girdi('time', 'saat2'))); return k; }
-    if (a.t === 'ogretmen') return etiketli(a.ad, girdi('text', a.k));
+    if (a.t === 'ogretmen') { if (a.k === 'ogretmen' && degerler.ogretmen === undefined) degerler.ogretmen = KURUM.olusturan; return etiketli(a.ad, girdi('text', a.k)); }
     if (a.t === 'mudur') { if (degerler.mudur === undefined) degerler.mudur = KURUM.yetkili; return etiketli(KURUM.unvan, girdi('text', 'mudur')); }
     if (a.t === 'metin') return menulu(a);
     if (a.t === 'cok') {
@@ -202,6 +203,6 @@
   // ─────────── AÇILIŞ ───────────
   var kayit = null;
   try { kayit = JSON.parse(oku(sessionStorage, 'crrh-kurum')); } catch (e) {}
-  if (kayit) { KURUM.okul = kayit[0]; KURUM.yetkili = kayit[1]; KURUM.unvan = kayit[2]; el('g-okul').value = kayit[0]; el('g-yetkili').value = kayit[1]; el('g-unvan').value = kayit[2]; katalogKur(); history.replaceState(null, ''); katalogAc(); }
+  if (kayit && kayit.length === GIRIS.length) { GIRIS.forEach(function (k, i) { KURUM[k] = el('g-' + k).value = kayit[i]; }); katalogKur(); history.replaceState(null, ''); katalogAc(); }
   else goster('giris');
 })();

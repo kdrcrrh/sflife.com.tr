@@ -1,7 +1,7 @@
 // CRRH-DOC belge motoru: şablonlar parçalara (paragraf, tablo) çevrilir; Word'ü ve PDF'i aynı parçalar çizer. Her şey cihazda hazırlanır.
 var CRRH = (function () {
   var TARIH = '…… / …… / 20……', SAAT = '…… : …… – …… : ……', GEN = 17;
-  var KURUM = { okul: '', yetkili: '', unvan: 'Okul Müdürü' };   // açılışta kullanıcı yazar
+  var KURUM = { okul: '', yetkili: '', unvan: 'Okul Müdürü', olusturan: '', gorev: 'Öğretmen' };   // açılışta kullanıcı yazar
   function mudurluk() { var o = KURUM.okul.trim().toLocaleUpperCase('tr'); return /MÜDÜRLÜĞÜ$/.test(o) ? o : o + ' MÜDÜRLÜĞÜ'; }
   function unvanli(m) { return String(m).replace('Okul Müdürü', KURUM.unvan); }
   function tarihYaz(g) { return g ? g.split('-').reverse().join('.') : TARIH; }
@@ -297,7 +297,14 @@ var CRRH = (function () {
     };
     b.y.forEach(function (x) { ADIM[x[0]].apply(null, x.slice(1)); });
   }
-  function parcala(b, v) { var B = Belge(); if (b.y) duzen(b, B, v); else b.yap(B, v, v.ogrenci || {}); return B.parcalar; }
+  function parcala(b, v) { var B = Belge(); if (b.y) duzen(b, B, v); else b.yap(B, v, v.ogrenci || {}); if (!b.yatay) tamamla(B, v); return B.parcalar; }
+  // İmzacı ve belgeyi oluşturan her belgede bulunur: şablonda geçmiyorsa sona eklenir.
+  function tamamla(B, v) {
+    function gecer(ad) { return B.parcalar.some(function (p) { return p.en ? p.satirlar.some(function (s) { return s.c.some(function (h) { return String(h.m || '').indexOf(ad) !== -1; }); }) : p.m.indexOf(ad) !== -1; }); }
+    var yetkili = v.mudur === undefined ? KURUM.yetkili : v.mudur;
+    if (yetkili && !gecer(yetkili)) { B.bosluk(8); B.mudurSag(yetkili); }
+    if (KURUM.olusturan && !gecer(KURUM.olusturan)) B.p('Belgeyi Oluşturan: ' + KURUM.olusturan + (KURUM.gorev ? ' (' + KURUM.gorev + ')' : ''), { sz: 9, once: 6 });
+  }
   function ekler(l, v) {
     var s = v.ekler || [];
     return 'Ekler:   ' + secenek(l, s, v.eklerDiger).replace(/(☐|☒) Fotoğraf/, function (_, k) { return k + ' Fotoğraf (' + (v.foto || '……') + ' adet)'; });

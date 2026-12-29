@@ -23,8 +23,10 @@
       <h2>Belgeleriniz İçin Bilgiler</h2>
       <p class="soluk">Üyelik yok. Bu bilgiler yalnız bu oturumda, cihazınızda tutulur.</p>
       <label>Okulun Adı<input id="g-okul" required maxlength="120" autocomplete="off" placeholder="Ör. Atatürk Anadolu Lisesi"></label>
+      <label>Belgeyi Oluşturan (Adınız Soyadınız)<input id="g-olusturan" required maxlength="80" autocomplete="off"></label>
+      <label>Göreviniz / Branşınız<input id="g-gorev" required maxlength="60" autocomplete="off" value="Öğretmen"></label>
       <label>İmza Atacak Kişinin Adı Soyadı<input id="g-yetkili" required maxlength="80" autocomplete="off"></label>
-      <label>Unvanı<input id="g-unvan" required maxlength="60" list="unvanlar" value="Okul Müdürü"></label>
+      <label>İmza Atacak Kişinin Unvanı<input id="g-unvan" required maxlength="60" list="unvanlar" value="Okul Müdürü"></label>
       <datalist id="unvanlar"><option value="Okul Müdürü"><option value="Müdür Başyardımcısı"><option value="Müdür Yardımcısı"><option value="Kurum Müdürü"></datalist>
       <button type="submit" class="ana">Şablonları Aç</button>
     </form>
@@ -43,8 +45,8 @@
     <p><button type="button" class="kucuk ikincil" id="temizle">Formu Temizle</button></p>
   </main>
 
-  <script src="belge.js?v=2"></script>
+  <script src="belge.js?v=3"></script>
   <script src="pdf.js?v=1"></script>
-  <script src="uygulama.js?v=2"></script>
+  <script src="uygulama.js?v=3"></script>
 </body>
 </html>
