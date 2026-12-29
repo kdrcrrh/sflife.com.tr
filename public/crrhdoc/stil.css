@@ -71,3 +71,32 @@ details textarea { margin-bottom: 8px; }
 .apk { text-align: center; }
 .apk a { color: var(--yesil); font-weight: 700; }
 html.uygulama .apk { display: none; }
+
+/* ─── Koyu görünüm: paletin renkleri koyu zemine karıştırılır. ─── */
+:root { color-scheme: dark; }
+html { background: color-mix(in srgb, var(--ust) 55%, #04070a); }
+body { min-height: 100vh; background: transparent; color: #e6e9e4; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url(arkaplan.svg) repeat,
+    radial-gradient(70vmax 55vmax at 8% 0%, color-mix(in srgb, var(--altin) 26%, transparent), transparent 70%),
+    radial-gradient(75vmax 60vmax at 100% 100%, color-mix(in srgb, var(--yesil) 80%, #2fae7a22), transparent 72%),
+    color-mix(in srgb, var(--ust) 55%, #04070a); }
+.ust { background: color-mix(in srgb, var(--ust) 78%, #000c); border-bottom-width: 2px; }
+.kart { background: color-mix(in srgb, var(--ust) 62%, #10151ae6); border-color: #ffffff14; border-top-color: var(--altin-acik); box-shadow: 0 18px 48px #0007; }
+.kart h2, summary, .kurum, .apk a { color: var(--altin-acik); }
+.soluk { color: #a7b0aa; }
+.tema select, input, select, textarea { color: #eef1ec; background: #0006; border-color: #ffffff2b; }
+option, optgroup { background: #151b1f; color: #eef1ec; }
+::placeholder { color: #8b938e; }
+:focus-visible { outline-color: var(--altin-acik); }
+.ana, .kucuk { background: var(--altin-acik); color: #14180f; }
+.ikincil { background: transparent; color: var(--altin-acik); border: 1px solid color-mix(in srgb, var(--altin-acik) 60%, transparent); }
+.cip { background: #ffffff0d; border-color: #ffffff26; color: #e6e9e4; }
+.cip[aria-pressed=true], .kisiler .cip { background: var(--altin-acik); border-color: var(--altin-acik); color: #14180f; }
+.sablon { background: color-mix(in srgb, var(--ust) 60%, #141a1fe6); color: #eef1ec; border-color: #ffffff14; box-shadow: 0 10px 26px #0006; }
+.sablon:hover { border-color: var(--altin-acik); }
+.kagit { border-color: #0006; filter: brightness(.82); }
+.sablon:hover .kagit { filter: none; }
+.mesaj { color: #ff9d92; }
+#alanlar { background: color-mix(in srgb, var(--ust) 62%, #10151ae6); border: 1px solid #ffffff14; border-radius: 16px; padding: 18px; margin-bottom: 16px; box-shadow: 0 18px 48px #0007; }
+.buyuk-logo { box-shadow: 0 0 0 1px color-mix(in srgb, var(--altin-acik) 55%, transparent), 0 14px 34px #0009; }
