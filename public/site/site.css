@@ -1,0 +1,42 @@
+*{box-sizing:border-box}body{margin:0;font-family:Manrope,sans-serif;background:#0C1630;color:#F4EFE6}
+h1,h2,h3,.marka{font-family:'Cormorant Garamond',serif;font-weight:500;margin:0}p{margin:0}
+.k{max-width:1240px;margin:auto;padding:0 48px}
+header{display:flex;justify-content:space-between;align-items:center;height:118px;border-bottom:1px solid #B8935A55}
+.marka{font-size:40px;letter-spacing:1px;color:#E4C998}nav{display:flex;gap:44px;font-size:15px;font-weight:300}
+header .muhur{width:76px}
+.giris{position:relative;text-align:center;padding-top:34px}
+.giris .gunes{width:860px;max-width:100%;display:block;margin:auto}
+h1{font-size:128px;line-height:.95;margin:-18px 0 22px;position:relative;text-shadow:0 0 30px #0C1630,0 0 60px #0C1630}
+.giris p{font-size:19px;font-weight:300;line-height:1.8;max-width:540px;margin:0 auto;color:#C9CEDC}
+.dugme{display:inline-block;margin:36px 0 88px;padding:17px 44px;border:1px solid #B8935A;outline:1px solid #B8935A66;outline-offset:5px;color:#E4C998;font-weight:600;font-size:15px}
+.one{background:#F4EFE6;color:#0C1630;padding:96px 0}
+.one .k{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center}
+.levha{background:#0C1630;padding:48px 26px;border-radius:400px 400px 4px 4px;outline:1px solid #B8935A;outline-offset:12px}
+.levha svg{width:100%;display:block;margin:48px 0}
+h2{font-size:62px;line-height:1.04;margin-bottom:24px}
+.one p{font-size:18px;line-height:1.85;font-weight:300}
+ol{list-style:none;padding:0;margin:40px 0 0}
+li{display:flex;justify-content:space-between;gap:16px;padding:20px 0;border-top:1px solid #B8935A77;font-family:'Cormorant Garamond';font-size:27px}
+li span{font-family:Manrope;font-size:13px;color:#7A6238;align-self:center}
+.bolum{padding:104px 0}.bolum h2{text-align:center;margin-bottom:56px;color:#E4C998}
+.kartlar{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+article{border:1px solid #B8935A66;padding:10px 26px 34px;text-align:center;background:linear-gradient(180deg,#14213F,#081024);border-radius:180px 180px 4px 4px}
+article svg{width:100%;margin:26px 0 8px}h3{font-size:38px;margin-bottom:12px}
+article p{font-size:15px;line-height:1.75;font-weight:300;color:#B9C0D2}
+footer{background:#081024;text-align:center;padding:72px 24px;border-top:1px solid #B8935A55}
+footer .muhur{width:150px}footer p{font-family:'Cormorant Garamond';font-size:30px;margin-top:22px;color:#E4C998}
+@media(max-width:760px){.k{padding:0 24px}nav{display:none}header{height:92px}header .muhur{width:58px}
+.giris .gunes{width:135%;max-width:none;margin-left:-17.5%}h1{font-size:58px;line-height:1;margin-top:0;white-space:nowrap}article svg{max-width:220px}.giris{overflow:hidden}
+.one .k,.kartlar{grid-template-columns:1fr}.one{padding:72px 0}h2{font-size:46px}li{font-size:23px}.bolum{padding:72px 0}}
+
+a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid #E4C998;outline-offset:4px}
+nav a:hover,nav a[aria-current]{color:#E4C998}nav a[aria-current]{border-bottom:1px solid #B8935A}
+article:hover{border-color:#E4C998}.kartlar>a>article{height:100%}
+.tepe{text-align:center;padding:64px 24px 80px}.tepe svg{width:260px;display:block;margin:0 auto 12px}
+.tepe h1{margin:0 0 20px;font-size:104px}.tepe p{font-size:19px;font-weight:300;line-height:1.8;max-width:560px;margin:auto;color:#C9CEDC}
+.liste{background:#F4EFE6;color:#0C1630;padding:72px 0 88px}.liste .k{max-width:920px}
+.liste section{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;padding:34px 0;border-bottom:1px solid #B8935A77}
+.liste h2{font-size:38px;margin:0}.liste p{font-size:17px;font-weight:300;line-height:1.8;align-self:center}
+@media(max-width:760px){header.k{flex-wrap:wrap;height:auto;padding-top:18px;padding-bottom:14px;row-gap:12px}
+nav{display:flex;order:3;width:100%;justify-content:space-between;gap:8px;font-size:13px}
+.tepe h1{font-size:60px}.liste section{grid-template-columns:1fr;gap:10px}.liste h2{font-size:32px}}

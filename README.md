@@ -1,9 +1,9 @@
 # sflife.com.tr
 
-SFLife Okul Dünyası ana sayfası. Cloudflare Workers üzerinde yayınlanır.
+SFLife (Simply Fine Life) kişisel site. Cloudflare Workers üzerinde yayınlanır.
 
 - `public/`: sitenin tamamı (derleme yok, dosyalar olduğu gibi yayınlanır)
-- `src/index.js`: `/crrhdoc/` belge uygulamasını (CRRH-DOC) sunar, diğer adresleri scafl.com.tr'ye yönlendirir.
+- `src/index.js`: `/crrhdoc/` belge uygulamasını (CRRH-DOC) sunar, kök adreste `public/site/` sayfalarını sunar.
 - `android/`: CRRH-DOC Android uygulaması. Ayrıntı: `CLAUDE.md`
 - `cloudflare.config.ts`: Cloudflare ayarları, `wrangler.config.ts`: yayınlanan klasör
 

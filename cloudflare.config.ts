@@ -13,7 +13,7 @@ export default defineConfig({
 				enabled: true,
 			},
 		},
-		// Bütün istekler src/index.js'e gider: scafl.com.tr'ye yönlendirilir.
+		// Bütün istekler src/index.js'e gider.
 		assets: {
 			notFoundHandling: "404-page",
 			runWorkerFirst: true,
