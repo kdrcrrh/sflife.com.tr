@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr" data-tema="yesil">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CRRH-DOC · Okul Belgesi Oluştur</title>
+  <meta name="description" content="Öğretmenler için hazır okul belgesi şablonları: bilgileri yazın, hazır cümleleri seçin, Word ya da PDF indirin. Üyelik gerekmez.">
+  <meta name="theme-color" content="#13261f">
+  <link rel="icon" href="../simge.svg">
+  <link rel="stylesheet" href="stil.css?v=2">
+</head>
+<body>
+  <header class="ust">
+    <button type="button" id="geri" class="geri" hidden>← Geri</button>
+    <h1 id="baslik">CRRH-DOC</h1>
+    <label class="tema"><span class="gizli-yazi">Renk</span><select id="tema" aria-label="Renk Paleti"></select></label>
+  </header>
+
+  <main id="ekran-giris" hidden>
+    <form id="giris-formu" class="kart form">
+      <h2>Belgeleriniz İçin Bilgiler</h2>
+      <p class="soluk">Üyelik yok. Bu bilgiler yalnız bu oturumda, cihazınızda tutulur.</p>
+      <label>Okulun Adı<input id="g-okul" required maxlength="120" autocomplete="off" placeholder="Ör. Atatürk Anadolu Lisesi"></label>
+      <label>İmza Atacak Kişinin Adı Soyadı<input id="g-yetkili" required maxlength="80" autocomplete="off"></label>
+      <label>Unvanı<input id="g-unvan" required maxlength="60" list="unvanlar" value="Okul Müdürü"></label>
+      <datalist id="unvanlar"><option value="Okul Müdürü"><option value="Müdür Başyardımcısı"><option value="Müdür Yardımcısı"><option value="Kurum Müdürü"></datalist>
+      <button type="submit" class="ana">Şablonları Aç</button>
+    </form>
+    <p class="apk"><a href="crrh-doc.apk" download>📱 Android Uygulamasını İndir</a></p>
+  </main>
+
+  <main id="ekran-katalog" hidden>
+    <p class="kurum"><span id="kurum-ozet"></span><button type="button" id="kurum-degistir" class="kucuk ikincil">Değiştir</button></p>
+    <div id="katalog"></div>
+  </main>
+
+  <main id="ekran-form" hidden>
+    <div id="alanlar" class="form"></div>
+    <p id="mesaj" class="mesaj" role="alert"></p>
+    <div class="indir"><button type="button" class="ana" id="word">📝 Word İndir</button><button type="button" class="ana" id="pdf">📄 PDF İndir</button></div>
+    <p><button type="button" class="kucuk ikincil" id="temizle">Formu Temizle</button></p>
+  </main>
+
+  <script src="belge.js?v=1"></script>
+  <script src="pdf.js?v=1"></script>
+  <script src="uygulama.js?v=1"></script>
+</body>
+</html>
