@@ -15,6 +15,30 @@
   temaKoy(TEMALAR.some(function (t) { return t[0] === kayitliTema; }) ? kayitliTema : 'yesil');
   el('tema').onchange = function () { temaKoy(this.value); sakla(localStorage, 'crrh-tema', this.value); };
 
+  // ─────────── OKUL TÜRÜ ───────────
+  // Seçilen tür ad kutusunun sonuna yazılır; kullanıcı yalnız okulun özel adını ekler.
+  var TURLER = [['Ortaokul', ['Ortaokulu', 'İmam Hatip Ortaokulu', 'Yatılı Bölge Ortaokulu']],
+    ['Lise', ['Anadolu Lisesi', 'Fen Lisesi', 'Sosyal Bilimler Lisesi', 'Anadolu İmam Hatip Lisesi', 'Mesleki ve Teknik Anadolu Lisesi', 'Çok Programlı Anadolu Lisesi', 'Güzel Sanatlar Lisesi', 'Spor Lisesi']],
+    ['Diğer', ['Anaokulu', 'İlkokulu', 'Özel Eğitim Uygulama Okulu', 'Bilim ve Sanat Merkezi', 'Halk Eğitimi Merkezi']]];
+  var turAdlari = [];
+  TURLER.forEach(function (k) {
+    var g = yap('optgroup'); g.label = k[0];
+    k[1].forEach(function (t) { turAdlari.push(t); var o = yap('option', '', t); o.value = t; g.appendChild(o); });
+    el('g-tur').appendChild(g);
+  });
+  function turBul(ad) {   // en uzun eşleşen: "Anadolu İmam Hatip Lisesi", "İmam Hatip Ortaokulu"
+    var a = ' ' + ad.trim().toLocaleUpperCase('tr');
+    return turAdlari.filter(function (t) { return a.endsWith(' ' + t.toLocaleUpperCase('tr')); }).sort(function (x, y) { return y.length - x.length; })[0] || '';
+  }
+  function adDenetle() { var v = el('g-okul').value.trim(); el('g-okul').setCustomValidity(v && turBul(v) === v ? 'Okulun adını da yazın.' : ''); }
+  el('g-tur').onchange = function () {
+    var e = el('g-okul'), v = e.value.trim(), eski = turBul(v), ozel = v.slice(0, v.length - eski.length).trim();
+    if (!this.value) return;
+    e.value = ozel + ' ' + this.value; adDenetle();
+    if (!ozel) { e.focus(); e.setSelectionRange(0, 0); }
+  };
+  el('g-okul').oninput = function () { el('g-tur').value = turBul(this.value); adDenetle(); };
+
   // ─────────── EKRANLAR ───────────
   function goster(ad) {
     ['giris', 'katalog', 'form'].forEach(function (e) { el('ekran-' + e).hidden = e !== ad; });
@@ -203,6 +227,6 @@
   // ─────────── AÇILIŞ ───────────
   var kayit = null;
   try { kayit = JSON.parse(oku(sessionStorage, 'crrh-kurum')); } catch (e) {}
-  if (kayit && kayit.length === GIRIS.length) { GIRIS.forEach(function (k, i) { KURUM[k] = el('g-' + k).value = kayit[i]; }); katalogKur(); history.replaceState(null, ''); katalogAc(); }
+  if (kayit && kayit.length === GIRIS.length) { GIRIS.forEach(function (k, i) { KURUM[k] = el('g-' + k).value = kayit[i]; }); el('g-tur').value = turBul(KURUM.okul); katalogKur(); history.replaceState(null, ''); katalogAc(); }
   else goster('giris');
 })();
