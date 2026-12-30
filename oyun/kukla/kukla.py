@@ -168,6 +168,9 @@ def uret(ad,kol=None,ifade='mutlu',bacak=None,egim=0,on=(1,1)):
   if ad!='zehra': # parmak arasında kalan beyaz zemin
     q=n[...,:3].min(-1);yy=np.arange(h*Z)/Z;xx=np.arange(w*Z)/Z;e=(yy[:,None]>(291 if ad=='anne' else 296))&(yy[:,None]<350)&((xx[None]<42)|(xx[None]>(146 if ad=='anne' else 154)))
     n[...,3]*=1-e*np.clip((q-.74)*8,0,1)
+  if ad=='anne': # topuk arkasında kalan açık zemin
+    yy=(np.arange(h*Z)/Z)[:,None];q=n[...,:3].min(-1);kot=(yy>492)&(q>.42)&(n[...,0]-n[...,2]<.16)
+    n[...,3]*=1-np.asarray(Image.fromarray((kot*255).astype('uint8')).filter(ImageFilter.MaxFilter(5)),float)/255
   if ad=='zehra': # yeşil kenar artığı
     g=n[...,1]-np.maximum(n[...,0],n[...,2]);m=g>.03;n[...,1][m]-=g[m]
   pm=n.copy();pm[...,:3]*=pm[...,3:]
@@ -221,6 +224,9 @@ def uret(ad,kol=None,ifade='mutlu',bacak=None,egim=0,on=(1,1)):
   o=Image.fromarray((np.clip(np.concatenate([rg*al,al],-1),0,1)*255).astype('uint8'),'RGBA')
   o=o.rotate(egim,Image.BICUBIC) if egim else o
   o=o.resize((W//Z,HH//Z),Image.LANCZOS);z=np.array(o)
+  if ad!='zehra' and kol: # omuz ve dirsekte ince çıkıntılar
+    A_=Image.fromarray(z[...,3]);ac=np.asarray(A_.filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MaxFilter(9)));Y_,X_=np.mgrid[0:z.shape[0],0:z.shape[1]]
+    b_=(Y_>PY+110)&(Y_<PY+275)&(np.abs(X_-PX-k['bacak']['orta'])<105);z[...,3]=np.where(b_,np.minimum(z[...,3],ac),z[...,3])
   # gövdeye bağlı olmayan kırıntıları at
   t=Image.fromarray(((z[...,3]>40)*255).astype('uint8')).copy();al=z[...,3]>40;ys,xs=np.where(al);j=np.argmin((ys-ys.mean())**2+(xs-xs.mean())**2)
   ImageDraw.floodfill(t,(int(xs[j]),int(ys[j])),128);bg=np.asarray(t.point(lambda v:255 if v==128 else 0).filter(ImageFilter.MaxFilter(5)))>0;z[~bg]=0
@@ -244,21 +250,25 @@ def yuru(kisa,dizk,kay=0):
 def otur(G,k,ad,W,HH):
   b=k['bacak'];y0=b['kalca']-2;d=b['diz']-y0;U=ayir(G,y0+1);hy=[(y0,y0),(y0+d*.42,b['diz']-6),(y0+d*.42+(521-b['diz'])*.9,521)]
   A=ust(dikey(G,k,0,hy,-12,1.1),dikey(G,k,1,hy,12,1.1));Y=(np.arange(HH)+.5)/Z-PY;g=np.ones(HH);m=Y>y0;g[m]=1-.13*np.exp(-((Y[m]-y0-d*.62)/7)**2)+.07*np.exp(-((Y[m]-y0-d*.36)/8)**2);A[...,:3]*=g[:,None,None];return ust(A,U)
-def bacaklar(sol,sag,on=1,yan=0,kok=None,dy=0):
+def bacaklar(sol,sag,on=1,yan=0,kok=None,dy=0,sag_=True):
   """Her bacak (uyluk, baldır, ayak[, uyluk boyu, baldır boyu]); açı 0 aşağı, + sağa. on: önde duran bacak; yan: kalça kayması"""
   def f(G,k,ad,W,HH):
     b=k['bacak'];y0=b['kalca'];o=b['orta'];U=ayir(G,y0+3);gx=(np.arange(W)+.5)/Z-PX;R=[]
+    if ad=='anne': # bacak kayınca açıkta kalan pantolon köşesi
+      yy=((np.arange(HH)+.5)/Z-PY)[:,None];U=U*(1-((yy>y0-24)&(np.abs(gx[None]-o)>45)&(U[...,:3].max(-1)<.55*np.maximum(U[...,3],.01))))[...,None]
     for i,A in enumerate((sol,sag)):
-      s=-1 if i==0 else 1;S=G.copy();t_=int((y0+6+PY)*Z);S[:t_]=0;S[t_-16*Z:t_]=S[t_];S[:,(gx>=o) if s<0 else (gx<o)]=0;c=o+s*(24 if ad!='baba' else 29)
-      K1=[(c,y0+8),(c,b['diz']),(c,b['bilek']),(c,516)];L=(A[3:]+(1,1))[:2] if len(A)>3 else (1,1);h=[np.array([c-s*yan if kok is None else o+kok[i],y0+8.+dy])]
+      s=-1 if i==0 else 1;k_=1 if sag_ else s;S=G.copy();t_=int((y0+6+PY)*Z);S[:t_]=0;S[t_-16*Z:t_]=S[t_];S[:,(gx>=o) if k_<0 else (gx<o)]=0;c=o+k_*(24 if ad!='baba' else 29);c0=o+s*(24 if ad!='baba' else 29)-(6 if sag_ and i==0 and ad=='anne' else 0)
+      K1=[(c,y0+8),(c,b['diz']),(c,b['bilek']),(c,516)];L=(A[3:]+(1,1))[:2] if len(A)>3 else (1,1);h=[np.array([c0-s*yan if kok is None else o+kok[i],y0+8.+dy])]
       for j in range(3):h.append(h[-1]+yon(A[j])*(K1[j+1][1]-K1[j][1])*(L[j] if j<2 else 1))
       q=cizgi_bukum(S,[(x+PX,y+PY) for x,y in K1],[p+[PX,PY] for p in h],W,HH,a=16,b=8,gen=46,bas=(25 if ad!='baba' else 28),sert=1)
       if i!=on:q[...,:3]*=.86
       R.append(q)
-    kal=ayir(G,y0+22);gy=((np.arange(HH)+.5)/Z-PY)[:,None];kal=kal*np.maximum(gy<y0+9,0*gx[None]+np.clip((1-((gx[None]-o)/(47 if ad!='baba' else 53))**2-((gy-y0)/20)**2)*8,0,1))[...,None];R=ust(R[1-on] if ad=='zehra' else ust(R[1-on],kal),R[on]);return ust(R,U)
+    kal=ayir(G,y0+22);gy=((np.arange(HH)+.5)/Z-PY)[:,None];kal=kal*np.maximum(gy<y0+9,0*gx[None]+np.clip((1-((gx[None]-o)/(47 if ad!='baba' else 53))**2-((gy-y0)/20)**2)*8,0,1))[...,None]
+    if sag_ and ad=='anne':kal=kal*(gx>o-45)[None,:,None]
+    R=ust(R[1-on] if ad=='zehra' else ust(R[1-on],kal),R[on]);return ust(R,U)
   return f
 BACAK=dict(yuru=bacaklar((-7,-17,-8,1,.96),(12,3,8)),kos=bacaklar((-20,-82,-62,.95,.9),(42,6,18,.95,.95),1,4),
-  otur=bacaklar((68,2,8,.85,.94),(74,-3,4,.8,.97),0,0,(-20,8),4),zipla=bacaklar((-16,-62,-50,.9,.85),(24,-10,-4,.9,.9),1,3),dans=bacaklar((-4,-2,-2),(20,8,16,.95,.95),0))
+  otur=bacaklar((68,2,8,.85,.94),(74,-3,4,.8,.97),0,0,(-20,8),4),zipla=bacaklar((-16,-62,-50,.9,.85),(24,-10,-4,.9,.9),1,3),dans=bacaklar((-4,-2,-2),(20,8,16,.95,.95),0,sag_=False))
 BL=(1.,.92),1 # el belde: ön kol gövdenin arkasında
 DURUM=[ # ad, ayarlar
  ('elsallama',dict(kol=[None,(118,158,166)])),
