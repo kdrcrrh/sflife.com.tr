@@ -11,3 +11,12 @@ android/local.properties
 *.jks
 imza.properties
 *.log
+
+# Oyun
+oyun/.gradle/
+oyun/build/
+oyun/app/build/
+oyun/local.properties
+oyun/kukla/cikti/
+oyun/kukla/*.png
+__pycache__/

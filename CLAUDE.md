@@ -21,5 +21,7 @@ Kodun tek kaynağı bu deponun `main` dalıdır. İşe `git pull --ff-only` ile 
 - İmza anahtarı depoya girmez: GitHub sırları `CRRHDOC_JKS_BASE64`, `CRRHDOC_SIFRE`. Sırlar yoksa yalnız deneme APK'sı çıkar.
 
 ## Oyun indirme sayfası (`public/oyun/`)
-- `/oyun/` adresine siteden bağlantı verilmez, arama motorlarına kapalıdır. Oyunun kaynak kodu bu depoda değildir.
-- Yeni sürüm: `oyun.apk` değişir; `surum.json` içinde `kod` (APK'nın `versionCode` değeri), `ad`, `sha256` ve `yeni` güncellenir. APK, önceki sürümle aynı anahtarla imzalı olmalıdır; değilse telefon güncellemeyi kurmaz.
+- `/oyun/` adresine siteden bağlantı verilmez, arama motorlarına kapalıdır. Kaynak kod: `oyun/` (Android, Java, kütüphanesiz, minSdk 16). Aile fotoğrafı KONMAZ; yalnız çizimler.
+- Figürler `oyun/app/src/main/assets/` içinde; menü `liste.json`'dan gelir. Kayıtlı sahneler dosya adını kullanır: var olan dosyanın adı değiştirilmez, silinmez. Yeni duruşlar `oyun/kukla/kukla.py` ile üretilir.
+- Yeni sürüm: `oyun/app/build.gradle.kts` içinde `versionCode` ve `versionName` artar; `IMZA_KLASORU=<anahtar klasörü> ANDROID_HOME=... ./gradlew :app:testReleaseUnitTest :app:assembleRelease`; çıkan APK `public/oyun/oyun.apk` olur; `surum.json` içinde `kod` (= `versionCode`), `ad`, `sha256`, `yeni` güncellenir. Oyun açılışta `surum.json`'a bakıp güncelleme önerir.
+- İmza anahtarı (`oyun.jks`, `imza.properties`) depoya girmez, kullanıcıdadır. Başka anahtarla imzalanan sürüm güncelleme olarak kurulmaz.
