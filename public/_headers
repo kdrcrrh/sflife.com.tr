@@ -11,3 +11,12 @@
 
 /crrhdoc/crrh-doc.apk
   Content-Type: application/vnd.android.package-archive
+
+/oyun/*
+  X-Robots-Tag: noindex, nofollow
+
+/oyun/surum.json
+  Cache-Control: no-store
+
+/oyun/oyun.apk
+  Content-Type: application/vnd.android.package-archive

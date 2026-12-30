@@ -19,3 +19,7 @@ Kodun tek kaynağı bu deponun `main` dalıdır. İşe `git pull --ff-only` ile 
 - Uygulama canlı `/crrhdoc/` sayfasını gösterir: web değişikliği için yeni APK gerekmez.
 - APK yalnız `android/` değişince: `android/app/build.gradle.kts` içinde `versionCode` ve `versionName` artırılır, commit başlığına `[apk]` yazılır (ya da Actions -> APK -> Run workflow). Bulutta Android araçları kurulmaz, derlemeyi Actions yapar.
 - İmza anahtarı depoya girmez: GitHub sırları `CRRHDOC_JKS_BASE64`, `CRRHDOC_SIFRE`. Sırlar yoksa yalnız deneme APK'sı çıkar.
+
+## Oyun indirme sayfası (`public/oyun/`)
+- `/oyun/` adresine siteden bağlantı verilmez, arama motorlarına kapalıdır. Oyunun kaynak kodu bu depoda değildir.
+- Yeni sürüm: `oyun.apk` değişir; `surum.json` içinde `kod` (APK'nın `versionCode` değeri), `ad`, `sha256` ve `yeni` güncellenir. APK, önceki sürümle aynı anahtarla imzalı olmalıdır; değilse telefon güncellemeyi kurmaz.

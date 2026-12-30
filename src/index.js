@@ -1,7 +1,8 @@
-// sflife.com.tr: kişisel site (public/site) ve CRRH-DOC belge uygulaması (public/crrhdoc).
+// sflife.com.tr: kişisel site (public/site) ve CRRH-DOC belge uygulaması (public/crrhdoc),
+// bağlantısı verilmeyen oyun indirme sayfası (public/oyun).
 // Diğer bütün adresler ana sayfaya döner.
 const SAYFA = /^\/(classroom|global|studio|lab|about)(\.html)?$/;
-const ACIK = /^\/(site\/|crrhdoc\/|yazi\/|(simge\.svg|robots\.txt|sitemap\.xml)$)/;
+const ACIK = /^\/(site\/|crrhdoc\/|oyun\/|yazi\/|(simge\.svg|robots\.txt|sitemap\.xml)$)/;
 
 export default {
   async fetch(istek, env) {
@@ -11,6 +12,7 @@ export default {
     const s = u.pathname.match(SAYFA);
     if (s) return sun('/site/' + s[1]);
     if (u.pathname === '/crrhdoc') return Response.redirect(u.origin + '/crrhdoc/', 301);
+    if (u.pathname === '/oyun') return Response.redirect(u.origin + '/oyun/', 301);
     if (ACIK.test(u.pathname)) return env.ASSETS.fetch(istek);
     return Response.redirect(u.origin + '/', 302);
   },
