@@ -59,8 +59,8 @@ public class OyunView extends View {
     private Nesne tutulan;
     private static final String[] SAHNELER = {"okul", "restoran", "orman"};
     private static final String[] SAHNE_ADI = {"Okul", "Restoran", "Orman"};
-    private static final String[] GRUPLAR = {"zehra", "anne", "baba", "esya"};
-    private static final String[] GRUP_ADI = {"Zehra", "Anne", "Baba", "Eşyalar"};
+    private static final String[] GRUPLAR = {"zehra", "anne", "baba", "esya", "hayvan"};
+    private static final String[] GRUP_ADI = {"Zehra", "Anne", "Baba", "Eşyalar", "Kedi Köpek"};
     private static final String[] DUGMELER = {"+", "−", "Çevir", "Öne", "Sil"};
 
     private static final class Parca {
@@ -316,7 +316,7 @@ public class OyunView extends View {
 
     private RectF sekme(int i) {
         float sekmeBoy = sekmeBoy() * 1.6f;
-        float width = (getWidth() - (4.6f * sekmeBoy)) / 4.0f;
+        float width = (getWidth() - (4.6f * sekmeBoy)) / GRUPLAR.length;
         return new RectF((i * width) + sekmeBoy, 0.0f, sekmeBoy + ((i + 1) * width), sekmeBoy());
     }
 
@@ -342,7 +342,7 @@ public class OyunView extends View {
         int i3 = 0;
         while (true) {
             i = -1;
-            if (i3 >= 4) {
+            if (i3 >= GRUPLAR.length) {
                 break;
             }
             RectF sekme = sekme(i3);
@@ -471,7 +471,7 @@ public class OyunView extends View {
                 this.gizli = !this.gizli;
                 return;
             }
-            for (int i2 = 0; i2 < 4; i2++) {
+            for (int i2 = 0; i2 < GRUPLAR.length; i2++) {
                 if (sekme(i2).contains(f, f2)) {
                     this.grup = i2;
                     this.gizli = false;

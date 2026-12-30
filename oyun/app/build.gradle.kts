@@ -10,10 +10,10 @@ android {
     compileSdk = 35
     defaultConfig {
         applicationId = "tr.com.sflife.oyun"
-        minSdk = 16
+        minSdk = 18
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
     if (imzaKlasoru != null) signingConfigs {
         create("oyun") {

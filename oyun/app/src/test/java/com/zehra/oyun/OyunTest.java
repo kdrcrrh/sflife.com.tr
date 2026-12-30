@@ -46,8 +46,8 @@ public class OyunTest {
         OyunView v = ac();
         resim(v, "acilis");
         dokun(v, MotionEvent.ACTION_UP, 260, 400); // okul
-        float[] sekme = {250, 500, 750};
-        for (int i = 0; i < 3; i++) {
+        float[] sekme = {220, 430, 640, 1060}; // Zehra, Anne, Baba, Kedi Köpek
+        for (int i = 0; i < 4; i++) {
             dokun(v, MotionEvent.ACTION_DOWN, sekme[i], 30);
             dokun(v, MotionEvent.ACTION_UP, sekme[i], 30);
             resim(v, "menu" + i);
@@ -55,15 +55,33 @@ public class OyunTest {
                 float x = 1000 + 160 * k;
                 dokun(v, MotionEvent.ACTION_DOWN, x, 130);
                 dokun(v, MotionEvent.ACTION_MOVE, x, 190);
-                dokun(v, MotionEvent.ACTION_MOVE, 200 + i * 480 + k * 230, 560);
-                dokun(v, MotionEvent.ACTION_UP, 200 + i * 480 + k * 230, 560);
+                dokun(v, MotionEvent.ACTION_MOVE, 160 + i * 390 + k * 190, 560);
+                dokun(v, MotionEvent.ACTION_UP, 160 + i * 390 + k * 190, 560);
             }
         }
         resim(v, "sahne");
         v.kaydet();
         String k = c.getSharedPreferences("sahneler", 0).getString("okul", "");
-        assertEquals(6, new org.json.JSONArray(k).length());
+        assertEquals(8, new org.json.JSONArray(k).length());
         assertTrue(v.geri());
+    }
+
+    @Test public void listedekiButunResimlerAcilir() throws Exception {
+        byte[] b;
+        try (InputStream g = c.getAssets().open("liste.json")) { b = new byte[g.available()]; new java.io.DataInputStream(g).readFully(b); }
+        org.json.JSONArray l = new org.json.JSONArray(new String(b, "UTF-8"));
+        java.util.Map<String, Integer> say = new java.util.HashMap<>();
+        for (int i = 0; i < l.length(); i++) {
+            org.json.JSONObject o = l.getJSONObject(i);
+            try (InputStream g = c.getAssets().open(o.getString("dosya"))) {
+                Bitmap r = android.graphics.BitmapFactory.decodeStream(g);
+                assertNotNull(o.getString("dosya"), r);
+                assertTrue(o.getString("dosya"), r.hasAlpha() && android.graphics.Color.alpha(r.getPixel(0, 0)) < 255);
+            }
+            say.merge(o.getString("grup"), 1, Integer::sum);
+        }
+        assertEquals(63, (int) say.get("hayvan"));
+        assertEquals(18, (int) say.get("zehra"));
     }
 
     @Test public void guncellemeIndirilirBozukDosyaAtilir() throws Exception {

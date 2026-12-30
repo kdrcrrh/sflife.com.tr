@@ -18,5 +18,6 @@ oyun/build/
 oyun/app/build/
 oyun/local.properties
 oyun/kukla/cikti/
+oyun/hayvan/cikti/
 oyun/kukla/*.png
 __pycache__/

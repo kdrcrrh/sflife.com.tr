@@ -1,0 +1,97 @@
+# ad -> görünüş. Son alan "b": oyundaki boy (Zehra 300)
+def k(durus,renk,b=120,**a):return dict(tur='kedi',durus=durus,renk=renk,b=b,**a)
+def p(durus,renk,b=160,**a):return dict(tur='kopek',durus=durus,renk=renk,b=b,**a)
+BY='#fbf8f3'
+sarman=dict(renk2='#a9531c',desen='tekir',agizrenk='#fff1df',gogusrenk='#fff1df',patirenk='#fff1df',patiyuk=.35,goz='#6f9a3a')
+tekir=dict(renk2='#3b3631',desen='tekir',agizrenk='#efe6da',gogusrenk='#d9cdbd',goz='#a8b83a')
+smokin=dict(agizrenk=BY,gogusrenk=BY,patirenk=BY,goz='#c9b02c',biyikrenk='#ffffff')
+siyam=dict(maske='#4a3328',kulakrenk='#4a3328',patirenk='#5a4032',kuyrukrenk='#4a3328',goz='#3f8fd6',ic='#8a5e54',patiyuk=.6,maskeboy=(.66,.7,.55))
+uckk=dict(desen='yama',renk2='#d9803a',renk3='#2d2725',goz='#7da23c',agizrenk=BY)
+uzun=dict(tuy=.15,yele=.14,kabarik=.2,yanaktuy=.1,kulaktuy=.03,yuzkisa=.6)
+van=dict(kulakrenk='#e2a05c',kuyrukrenk='#e2a05c',goz='#4aa3dc',**uzun)
+bengal=dict(desen='benek',renk2='#4b2a14',beneksayi=130,agizrenk='#f6e6cc',gogusrenk='#f3dfc0',goz='#5fa05a')
+scot=dict(kulak='katlik',yanak=1.15,goz='#d98a24',tuy=.11)
+golden=dict(agizrenk='#f0cf9c',gogusrenk='#f3d9ae',kulak='sarkik',tuy=.13,kabarik=.14,yele=.08,goz='#6b3d1c')
+husky=dict(husky=BY,gogusrenk=BY,patirenk=BY,corap=1,patiyuk=.8,kulak='dik',kulakboy=.75,kabarik=.14,yele=.05,goz='#4fa3d8',tuy=.11)
+dalma=dict(desen='benek',renk2='#1d1a1a',beneksayi=95,kulak='sarkik',kulakrenk='#262222',goz='#6b3d1c',kulakboy=.8,tuy=.05)
+corgi=dict(agizrenk=BY,akit=BY,gogusrenk=BY,patirenk=BY,patiyuk=.45,corap=1,kulak='dik',kulakboy=1.05,bacak=.45,kuyruk='kisa',goz='#5a3216',tuy=.1,yele=.05)
+pudel=dict(kulak='sarkik',kulakboy=.85,tuy=.13,kivir=.9,dag=.28,yuzkisa=.15,adet=190000,perçem=1,kulaktuy=.06,kabarik=.08,kuyruk='yukari',burunkalin=.8,goz='#4a2a16')
+pug=dict(maske='#2a211f',kulakrenk='#2a211f',kulak='yarim',kulakboy=.7,burunboy=.25,burunkalin=1.25,yanak=1.12,kuyruk='kivrik',tuy=.05,goz='#4a2a16',govde=1.08)
+beagle=dict(semer='#2b2320',agizrenk=BY,akit=BY,gogusrenk=BY,patirenk=BY,corap=1,patiyuk=.7,kulak='sarkik',kulakboy=1.,uc=BY,goz='#5a3216',tuy=.06)
+kurt=dict(semer='#29221f',maske='#2c2320',maskeboy=(.42,.7,.4),kulak='dik',kulakboy=.85,burunboy=1.15,goz='#7a4a1c',kabarik=.12,tuy=.1)
+bern=dict(akit=BY,agizrenk=BY,gogusrenk=BY,patirenk='#a8571f',kas='#a8571f',kulak='sarkik',tuy=.14,kabarik=.15,yele=.08,goz='#5a3216',govde=1.08)
+sosis=dict(uzun=1.45,bacak=.28,kulak='sarkik',kulakboy=1.05,burunboy=1.25,burunkalin=.85,tuy=.05,goz='#4a2a16',govde=.9)
+kangal=dict(maske='#2a211e',maskeboy=(.55,.7,.46),kulak='sarkik',kulakboy=.55,kulakrenk='#3a2a22',burunboy=1.05,burunkalin=1.15,gogusrenk='#f2e2c6',kuyruk='kivrik',goz='#6b3d1c',govde=1.12,tuy=.09,kabarik=.1)
+shiba=dict(agizrenk='#fdf3e4',gogusrenk='#fdf3e4',patirenk='#fdf3e4',kas='#fdf3e4',kulak='dik',kulakboy=.7,kuyruk='kivrik',yanaktuy=.05,kabarik=.1,goz='#3b2314',tuy=.09)
+pom=dict(kulak='dik',kulakboy=.45,tuy=.2,yele=.14,kabarik=.2,yanaktuy=.12,yuzkisa=.7,burunboy=.6,burunkalin=.8,bacak=.55,kuyruk='kivrik',goz='#3b2314',adet=190000,kafa=1.05)
+fran=dict(kulak='yarasa',kulakboy=.55,burunboy=.25,burunkalin=1.3,yanak=1.15,kuyruk='kisa',tuy=.045,goz='#4a2a16',govde=1.08)
+sokak=dict(desen='yama',renk2='#8a5a34',kulak='yarim',goz='#6b3d1c',agizrenk=BY)
+col=dict(akit=BY,agizrenk=BY,gogusrenk=BY,patirenk=BY,corap=1,patiyuk=.6,uc=BY,kulak='yarim',tuy=.13,yele=.14,kabarik=.18,goz='#7a4a1c')
+HAYVAN={
+ # ---- kediler
+ 'kedi-sarman-oturan':k('otur','#e08a3c',**sarman),
+ 'kedi-sarman-uyuyan':k('uyu','#e08a3c',75,**sarman),
+ 'kedi-sarman-pati':k('pati','#e08a3c',tasma='#2f7fd2',ifade='gulen',**sarman),
+ 'kedi-tekir-yuruyen':k('yuru','#8f857a',115,**tekir),
+ 'kedi-tekir-yatan':k('yat','#8f857a',95,**tekir),
+ 'kedi-tekir-oyuncu':k('oyun','#8f857a',110,ifade='acik',kuyruk='uzun',**tekir),
+ 'kedi-gri-ayakta':k('ayakta','#8791a0',goz='#e0a92e',tasma='#e04f7a'),
+ 'kedi-gri-uyuyan':k('uyu','#8791a0',75,tuy=.1),
+ 'kedi-siyah-oturan':k('otur','#2b2a30',goz='#e6c02a',burun='#3a3033',ic='#6b4a50',kuyruk='sallama'),
+ 'kedi-siyah-kosan':k('kos','#2b2a30',110,goz='#7fc04a',burun='#3a3033',ic='#6b4a50',ifade='acik'),
+ 'kedi-smokin-oturan':k('otur','#2a2a2e',tasma='#d2352f',**smokin),
+ 'kedi-smokin-yuruyen':k('yuru','#2a2a2e',115,**smokin),
+ 'kedi-beyaz-oturan':k('otur','#f6f2ec',goz='#4aa3dc',fiyonk='#ef6fa0',biyikrenk='#d8d2cc'),
+ 'kedi-beyaz-pati':k('pati','#f6f2ec',goz='#6fae4a',tasma='#e0b32e',biyikrenk='#d8d2cc',el=-1),
+ 'kedi-van-ayakta':k('ayakta','#faf6f0',biyikrenk='#d8d2cc',**van),
+ 'kedi-siyam-oturan':k('otur','#ead9c0',**siyam),
+ 'kedi-siyam-yatan':k('yat','#ead9c0',95,**siyam),
+ 'kedi-uc-renkli-oturan':k('otur','#f7f1e8',t=4,**uckk),
+ 'kedi-uc-renkli-uyuyan':k('uyu','#f7f1e8',75,t=9,**uckk),
+ 'kedi-iran-yatan':k('yat','#efe3d2',100,burunboy=.93,yanak=1.12,goz='#d98a24',**uzun),
+ 'kedi-iran-gri-oturan':k('otur','#a3a6ad',125,burunboy=.93,yanak=1.12,goz='#e0a92e',fiyonk='#7a5bd0',**uzun),
+ 'kedi-orman-oturan':k('otur','#7a5a3f',140,renk2='#33241a',desen='tekir',gogusrenk='#e6d6c0',agizrenk='#efe3d2',goz='#8fae3a',**uzun),
+ 'kedi-bengal-ayakta':k('ayakta','#d69a55',t=2,**bengal),
+ 'kedi-bengal-kosan':k('kos','#d69a55',110,t=6,**bengal),
+ 'kedi-kivrik-kulak-oturan':k('otur','#9a9fa8',**scot),
+ 'kedi-kivrik-kulak-yatan':k('yat','#e6c79c',95,**scot),
+ 'kedi-yavru-sarman':k('otur','#eda35a',85,kafa=1.22,govde=.86,bacak=.7,boy=.92,ifade='acik',**sarman),
+ 'kedi-yavru-gri':k('oyun','#a7afbb',75,kafa=1.22,govde=.86,bacak=.75,goz='#4aa3dc',top='#e2483d',topyer=(-1.15,-1.2,.36)),
+ # ---- köpekler
+ 'kopek-golden-oturan':p('otur','#dda35a',175,dil=1,tasma='#d2352f',kuyruk='sallama',**golden),
+ 'kopek-golden-kosan':p('kos','#dda35a',160,dil=1,**golden),
+ 'kopek-golden-yatan':p('yat','#dda35a',120,tasma='#2f7fd2',**golden),
+ 'kopek-labrador-siyah':p('ayakta','#26242a',170,kulak='sarkik',kulakboy=.8,goz='#8a5a24',tasma='#3aa05a',tuy=.06,ic='#5a4044'),
+ 'kopek-labrador-kahve':p('otur','#6b4028',170,kulak='sarkik',kulakboy=.8,goz='#a8752c',burun='#4a2a22',dil=1,tuy=.06),
+ 'kopek-husky-ayakta':p('ayakta','#5d646e',175,kuyruk='kivrik',**husky),
+ 'kopek-husky-uyuyan':p('uyu','#5d646e',95,**husky),
+ 'kopek-husky-kahve-oturan':p('otur','#a8643a',175,dil=1,**husky),
+ 'kopek-dalmacyali-oturan':p('otur','#faf7f2',170,t=3,tasma='#d2352f',**dalma),
+ 'kopek-dalmacyali-kosan':p('kos','#faf7f2',155,t=8,dil=1,**dalma),
+ 'kopek-corgi-ayakta':p('ayakta','#dd8f45',125,dil=1,**corgi),
+ 'kopek-corgi-oturan':p('otur','#dd8f45',130,ifade='gulen',**corgi),
+ 'kopek-kanis-beyaz':p('ayakta','#f7f3ec',150,fiyonk='#ef6fa0',**pudel),
+ 'kopek-kanis-kahve':p('otur','#b8794a',145,tasma='#3a8fd2',**pudel),
+ 'kopek-pug-oturan':p('otur','#e0c096',120,dil=1,**pug),
+ 'kopek-pug-yatan':p('yat','#e0c096',95,**pug),
+ 'kopek-beagle-ayakta':p('ayakta','#c47a3c',145,kuyruk='yukari',**beagle),
+ 'kopek-beagle-pati':p('pati','#c47a3c',145,kafarenk='#c47a3c',ifade='acik',**beagle),
+ 'kopek-coban-oturan':p('otur','#c08a4e',190,dil=1,**kurt),
+ 'kopek-coban-yuruyen':p('yuru','#c08a4e',180,tasma='#2f55b0',**kurt),
+ 'kopek-bern-oturan':p('otur','#262326',190,dil=1,**bern),
+ 'kopek-sosis-ayakta':p('ayakta','#8a4a26',100,**sosis),
+ 'kopek-sosis-siyah':p('yuru','#2a2426',100,kas='#b8702e',agizrenk='#b8702e',patirenk='#b8702e',tasma='#d2352f',**sosis),
+ 'kopek-kangal-ayakta':p('ayakta','#d9b684',200,**kangal),
+ 'kopek-kangal-yatan':p('yat','#d9b684',135,dil=1,**kangal),
+ 'kopek-shiba-oturan':p('otur','#d98a45',145,ifade='gulen',**shiba),
+ 'kopek-shiba-oyuncu':p('oyun','#d98a45',125,ifade='acik',**shiba),
+ 'kopek-pomeranyan-oturan':p('otur','#e39a52',110,dil=1,**pom),
+ 'kopek-pomeranyan-beyaz':p('ayakta','#faf6ef',105,fiyonk='#5aa0e6',**pom),
+ 'kopek-fransiz-oturan':p('otur','#4a464c',125,gogusrenk=BY,**fran),
+ 'kopek-fransiz-krem':p('ayakta','#e8c79a',115,tasma='#7a5bd0',**fran),
+ 'kopek-sokak-oturan':p('otur','#f3ebdf',150,t=7,gozyama='#8a5a34',ifade='kirp',**sokak),
+ 'kopek-coban-siyah-beyaz':p('oyun','#232226',145,dil=1,**col),
+ 'kopek-yavru-golden':p('otur','#e8b673',105,kafa=1.2,bacak=.7,boy=.92,agizrenk='#f6dcb0',gogusrenk='#f6dfb8',kulak='sarkik',kulakboy=.8,tuy=.11,goz='#6b3d1c',kuyruk='kisa',ifade='acik'),
+ 'kopek-yavru-dalmacyali':p('oyun','#faf7f2',90,t=5,kafa=1.2,bacak=.75,top='#3a8fd2',topyer=(-1.2,-1.25,.36),**dalma),
+}
+for _a in HAYVAN.values():_a.setdefault('kuyruk','uzun' if _a['tur']=='kedi' else 'sallama')
